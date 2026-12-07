@@ -1,4 +1,4 @@
-"""Mantém os dias reais visíveis enquanto a cobrinha percorre o calendário."""
+"""Adiciona ao SVG da cobrinha um título com o total de dias com contribuições."""
 
 from datetime import datetime
 from pathlib import Path
@@ -17,11 +17,8 @@ def preservar(caminho):
     if not celulas:
         raise ValueError(f"{caminho}: o SVG não contém um calendário válido")
 
-    # As classes originais mantêm as cores recebidas do GitHub. Desativamos
-    # somente a animação que apaga os dias, preservando o movimento da cobra.
-    for celula in celulas:
-        celula.set("style", "animation: none !important")
-
+    # A animação original do snk fica intacta: a cobra come os dias e o
+    # calendário volta inteiro a cada volta do loop.
     ativos = sum(len(celula.get("class").split()) > 1 for celula in celulas)
     agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
     titulo = ET.Element(f"{{{ns}}}title")
@@ -36,7 +33,7 @@ def preservar(caminho):
     temporario = caminho.with_suffix(".tmp")
     arvore.write(temporario, encoding="utf-8", xml_declaration=True)
     temporario.replace(caminho)
-    print(f"{caminho}: {ativos} dias ativos; cores originais preservadas")
+    print(f"{caminho}: {ativos} dias ativos; animação da cobrinha intacta")
 
 
 if __name__ == "__main__":

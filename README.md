@@ -145,8 +145,8 @@ Pelo clique a jogada é anônima. Para aparecer no ranking, jogue por uma issue 
 <p align="center"><sub>Atualização automática de hora em hora. <a href="https://github.com/TheDougg/TheDougg/actions/workflows/snake.yml">Ver última execução</a>.</sub></p>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheDougg/TheDougg/output/snake-dark.svg?v=20261023-2">
-  <img src="https://raw.githubusercontent.com/TheDougg/TheDougg/output/snake-light.svg?v=20261023-2" width="100%" alt="Calendário real de contribuições dos últimos 12 meses, com os dias sempre visíveis e a cobrinha percorrendo o gráfico">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheDougg/TheDougg/output/snake-dark.svg?v=20261207-1">
+  <img src="https://raw.githubusercontent.com/TheDougg/TheDougg/output/snake-light.svg?v=20261207-1" width="100%" alt="Calendário real de contribuições dos últimos 12 meses, com os dias sempre visíveis e a cobrinha percorrendo o gráfico">
 </picture>
 
 <p align="center"><sub>Cada quadrado representa um dia dos últimos 12 meses; as cores seguem a intensidade das contribuições no GitHub. A cobrinha passa sem apagar os dias. 🐍</sub></p>
