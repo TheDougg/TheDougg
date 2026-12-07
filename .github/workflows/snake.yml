@@ -1,6 +1,10 @@
 name: Atividade e cobrinha de contribuições
 
 on:
+  # Disparo principal: cron da Cloudflare no Worker (worker/wrangler.toml).
+  repository_dispatch:
+    types: [atualizar-perfil]
+  # Reserva, caso o Worker falhe: o GitHub descarta boa parte destes horários.
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:

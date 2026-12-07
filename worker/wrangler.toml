@@ -2,6 +2,10 @@ name = "velha-doug"
 main = "src/index.mjs"
 compatibility_date = "2025-09-01"
 
+# Dispara a cobrinha/atividade do perfil de hora em hora (ver scheduled() no index.mjs).
+[triggers]
+crons = ["5 * * * *"]
+
 [[kv_namespaces]]
 binding = "VISITAS"
 id = "06d2a5a56d914e44b83ad46c13ec43fe"

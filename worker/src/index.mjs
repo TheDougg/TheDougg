@@ -10,6 +10,22 @@ const ROBOS = /bot|crawl|spider|slurp|preview|fetch|curl|wget|python|httpclient/
 const ultimaJogada = new Map(); // freio por IP (melhor esforço, por instância)
 
 export default {
+  // O cron do GitHub Actions é descartado sob carga (chegava a rodar 1x por dia).
+  // O da Cloudflare é pontual: dispara a cobrinha de hora em hora via repository_dispatch.
+  async scheduled(_evento, env) {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
+      method: "POST",
+      headers: {
+        authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        accept: "application/vnd.github+json",
+        "user-agent": "velha-doug-worker",
+        "x-github-api-version": "2022-11-28",
+      },
+      body: JSON.stringify({ event_type: "atualizar-perfil" }),
+    });
+    if (!r.ok) throw new Error(`dispatch: ${r.status} ${await r.text()}`);
+  },
+
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/jogar") {
