@@ -81,7 +81,7 @@ export function jogar(estado, casa, jogador) {
   tab[i] = "X";
   estado.jogadas += 1;
   if (jogador) estado.jogadores[jogador] = (estado.jogadores[jogador] ?? 0) + 1;
-  let registro = `${quem} ❌ casa ${casa}`;
+  let registro = `${quem} X→${casa}`;
   let resultado = vencedor(tab);
   let msg;
   if (resultado) {
@@ -89,7 +89,7 @@ export function jogar(estado, casa, jogador) {
   } else {
     const bot = jogadaDoBot(tab);
     tab[bot] = "O";
-    registro += ` · bot ⭕ casa ${bot + 1}`;
+    registro += ` · bot O→${bot + 1}`;
     resultado = vencedor(tab);
     msg = resultado ? encerrar(estado, resultado, quem)
       : `✅ Você jogou na casa ${casa} e o bot respondeu na casa ${bot + 1}. Sua vez de novo!`;
@@ -105,53 +105,57 @@ function linkIssue(i) {
   return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`velha|${i + 1}`)}&body=${encodeURIComponent(corpo)}`;
 }
 
-// Cada peça tem versão clara e escura: o GitHub escolhe pelo tema de quem está vendo.
 function peca(nome, alt) {
-  return `<picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/${nome}-light.svg">` +
-         `<img src="assets/velha/${nome}.svg" width="72" alt="${alt}"></picture>`;
+  return `<img src="assets/velha/${nome}.svg" width="76" alt="${alt}">`;
 }
 
+// Sem <table>: o GitHub desenha borda e zebra em tabela. Três imagens por linha formam a grade.
 function tabuleiroHtml(tab, clicavel) {
   const linhas = [];
   for (let r = 0; r < 3; r++) {
     const celulas = [];
     for (let i = r * 3; i < r * 3 + 3; i++) {
-      if (tab[i] === "X") celulas.push(`<td>${peca("x", "X")}</td>`);
-      else if (tab[i] === "O") celulas.push(`<td>${peca("o", "O")}</td>`);
-      else if (clicavel) celulas.push(`<td><a href="${WORKER}/jogar?casa=${i + 1}">${peca("vazio", `casa ${i + 1}`)}</a></td>`);
-      else celulas.push(`<td>${peca("vazio", "vazia")}</td>`);
+      if (tab[i] === "X") celulas.push(peca("x", "X"));
+      else if (tab[i] === "O") celulas.push(peca("o", "O"));
+      else if (clicavel) celulas.push(`<a href="${WORKER}/jogar?casa=${i + 1}">${peca("vazio", `casa ${i + 1}`)}</a>`);
+      else celulas.push(peca("vazio", "vazia"));
     }
-    linhas.push(`<tr>${celulas.join("")}</tr>`);
+    linhas.push(celulas.join(" "));
   }
-  return `<table align="center">${linhas.join("")}</table>`;
+  return `<p align="center">\n${linhas.join("<br>\n")}\n</p>`;
+}
+
+function selo(rotulo, valor, cor) {
+  return `<img src="https://img.shields.io/badge/${rotulo}-${valor}-${cor}?style=for-the-badge&labelColor=020604" alt="${rotulo}: ${valor}">`;
 }
 
 export function bloco(estado) {
   const p = estado.placar;
   const top = Object.entries(estado.jogadores).sort((a, b) => b[1] - a[1]).slice(0, 5)
-    .map(([u, n]) => `[@${u}](https://github.com/${u}) (${n})`).join(" · ") || "ninguém ainda — seja a primeira pessoa!";
-  const hist = estado.historico.map((h) => `- ${h}`).join("\n") || "- nenhuma jogada ainda";
+    .map(([u, n]) => `[@${u}](https://github.com/${u}) (${n})`).join(" · ") || "ninguém ainda. Seja a primeira pessoa!";
+  // registros antigos guardam emoji; na tela tudo sai no mesmo formato
+  const hist = estado.historico.map((h) => `- <code>${h.replaceAll(" ❌ casa ", " X→").replaceAll(" ⭕ casa ", " O→")}</code>`).join("\n") || "- nenhuma jogada ainda";
   const livres = estado.tabuleiro.map((c, i) => (c === " " ? `[${i + 1}](${linkIssue(i)})` : null)).filter(Boolean).join(" · ");
   let ultimo = "";
   if (estado.ultimo_jogo) {
     const u = estado.ultimo_jogo;
-    const txt = { X: `${u.jogador} venceu 🏆`, O: "o bot venceu 🤖", empate: "deu velha 🤝" }[u.resultado];
-    ultimo = `\n<details><summary>Último jogo: ${txt}</summary>\n\n${tabuleiroHtml(u.tabuleiro, false)}\n\n</details>\n`;
+    const txt = { X: `${u.jogador} venceu`, O: "o bot venceu", empate: "deu velha" }[u.resultado];
+    ultimo = `\n<details><summary><code>ultimo_jogo</code> ${txt}</summary>\n\n${tabuleiroHtml(u.tabuleiro, false)}\n\n</details>\n`;
   }
   return `${INICIO}
-<p align="center"><b>Você é ❌. Clique numa casa vazia</b> e pronto: o bot responde ⭕ e o tabuleiro atualiza na hora.<br>
-<sub>O bot joga perfeito (minimax): o melhor que dá pra tirar dele é empate. As vitórias humanas do placar são da primeira versão, quando ele ainda se distraía.<br>
-<i>You're ❌. Click a square; the bot plays perfectly, so a draw is the best you can get.</i></sub></p>
+<p align="center"><b>Você joga de <code>X</code>.</b> Clique numa casa livre: o bot responde de <code>O</code> e o tabuleiro atualiza na hora.<br>
+<sub>O bot é minimax: o melhor resultado possível contra ele é empate. As vitórias humanas do placar são da primeira versão, quando ele ainda se distraía.<br>
+<i>You play <code>X</code>. Click a free square; the bot plays perfectly, so a draw is the best you can get.</i></sub></p>
 
 ${tabuleiroHtml(estado.tabuleiro, true)}
 
 <p align="center">
-<img src="https://img.shields.io/badge/humanos-${p.humanos}-00c853?style=for-the-badge" alt="humanos">
-<img src="https://img.shields.io/badge/empates-${p.empates}-30363d?style=for-the-badge" alt="empates">
-<img src="https://img.shields.io/badge/bot-${p.bot}-22d3ee?style=for-the-badge" alt="bot">
+${selo("humanos", p.humanos, "00ff41")}
+${selo("empates", p.empates, "3f6f4a")}
+${selo("bot", p.bot, "22d3ee")}
 </p>
 ${ultimo}
-<details><summary>🏅 Jogar com meu @ (entra no ranking) · últimas jogadas</summary>
+<details><summary><code>ranking</code> jogar com meu @ · últimas jogadas</summary>
 
 Pelo clique a jogada é anônima. Para aparecer no ranking, jogue por uma issue escolhendo a casa: ${livres}
 

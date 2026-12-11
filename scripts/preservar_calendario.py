@@ -27,6 +27,15 @@ def preservar(caminho):
         + agora.strftime("Atualizado em %d/%m/%Y às %H:%M (Brasília).")
     )
     raiz.insert(0, titulo)
+    if caminho.stem.endswith("-dark"):
+        # Mesmo painel do resto do perfil (scripts/gen_svgs.py): o README usa só esta versão, nos dois temas.
+        x, y, w, h = (float(v) for v in raiz.get("viewBox").split())
+        c = 14
+        contorno = f"M{x + c + 1} {y + 1} H{x + w - 1} V{y + h - c - 1} L{x + w - c - 1} {y + h - 1} H{x + 1} V{y + c + 1} Z"
+        cantos = (f"M{x + 1} {y + c + 19} V{y + c + 1} L{x + c + 1} {y + 1} H{x + c + 19} "
+                  f"M{x + w - 1} {y + h - c - 19} V{y + h - c - 1} L{x + w - c - 1} {y + h - 1} H{x + w - c - 19}")
+        raiz.insert(1, ET.Element(f"{{{ns}}}path", {"d": contorno, "fill": "#020604", "stroke": "#00ff41", "stroke-opacity": ".35"}))
+        raiz.insert(2, ET.Element(f"{{{ns}}}path", {"d": cantos, "fill": "none", "stroke": "#00ff41", "stroke-width": "2"}))
     ET.register_namespace("", ns)
     # O gerador roda em Docker e cria arquivos de outro usuário. A pasta dist
     # pertence ao runner: substituímos o arquivo sem alterar suas permissões.
