@@ -6,6 +6,24 @@ compatibility_date = "2025-09-01"
 [triggers]
 crons = ["5 * * * *"]
 
+# Freios do /jogar (exigem wrangler 4.36 ou mais novo). Os contadores valem por ponto de presença da Cloudflare.
+# namespace_id é um número seu, único na conta: troque se outro Worker já usar o mesmo.
+[[ratelimits]]
+name = "FREIO_IP"
+namespace_id = "9201"
+
+  [ratelimits.simple]
+  limit = 6
+  period = 60
+
+[[ratelimits]]
+name = "FREIO_GERAL"
+namespace_id = "9202"
+
+  [ratelimits.simple]
+  limit = 12
+  period = 60
+
 [[kv_namespaces]]
 binding = "VISITAS"
 id = "06d2a5a56d914e44b83ad46c13ec43fe"

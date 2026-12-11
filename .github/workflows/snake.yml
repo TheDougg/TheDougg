@@ -16,19 +16,25 @@ concurrency:
   group: atividade-do-perfil
   cancel-in-progress: false
 
-permissions:
-  contents: write
+# Nenhuma permissão por padrão: cada job declara só a que usa.
+permissions: {}
 
 jobs:
+  # Roda código de terceiros (snk) e lê um serviço externo: só leitura, sem como escrever no repositório.
   gerar:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      # Actions fixadas pelo commit, não pela tag: uma tag pode ser reapontada para outro código.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Atualizar cartão de atividade
         run: python3 scripts/atividade.py
 
-      - uses: Platane/snk@v3
+      - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
@@ -38,9 +44,37 @@ jobs:
       - name: Manter os dias com contribuições visíveis
         run: python3 scripts/preservar_calendario.py
 
-      - uses: crazy-max/ghaction-github-pages@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          target_branch: output
-          build_dir: dist
+          name: perfil
+          path: dist/
+          if-no-files-found: error
+          retention-days: 1
+
+  # O único job com escrita não roda nada de terceiros além do download do artefato: só git.
+  publicar:
+    needs: gerar
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: perfil
+          path: dist
+
+      - name: Publicar na branch output
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          # Se faltar algum arquivo, para aqui e a versão publicada continua no ar.
+          for arquivo in atividade.svg snake-light.svg snake-dark.svg; do
+            test -s "dist/$arquivo" || { echo "::error::dist/$arquivo não foi gerado"; exit 1; }
+          done
+          cd dist
+          git init -q -b output
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add atividade.svg snake-light.svg snake-dark.svg
+          git commit -q -m "Atualiza atividade e cobrinha"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output

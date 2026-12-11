@@ -10,7 +10,7 @@
 <path fill="#818cf8" d="M31.95 60.40 L41.62 51.14 L57.37 65.81 L106.85 12.47 A5.53 5.53 0 0 1 110.81 10.70 L122.75 10.51 L62.93 82.62 A7.19 7.19 0 0 1 52.05 82.82 Z"/>
 </g></svg>
 <text x="72" y="40" font-size="17" font-weight="700" fill="#1f2328">SimulAI Academy</text>
-<text x="72" y="58" font-size="11" font-weight="600" fill="#8b5cf6" letter-spacing=".6">EDTECH · IA</text>
+<text x="72" y="58" font-size="11" font-weight="600" fill="#6d28d9" letter-spacing=".6">EDTECH · IA</text>
 <text x="22" y="92" font-size="13" fill="#57606a">Estude com IA, não contra ela. Seu</text><text x="22" y="110" font-size="13" fill="#57606a">PDF vira simulado, mapa mental e</text><text x="22" y="128" font-size="13" fill="#57606a">redação corrigida no padrão ENEM.</text>
 <text x="22" y="152" font-size="12" font-weight="600" fill="#1f2328">simulaiacademy.com ↗</text>
 <circle cx="276" cy="148" r="4" fill="#3fb950"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>

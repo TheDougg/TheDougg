@@ -1,0 +1,7 @@
+# As actions ficam fixadas por commit nos workflows; o Dependabot abre a PR quando sai versão nova.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
