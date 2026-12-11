@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 44" width="900" height="44" role="img" aria-label="Segurança de dados">
+<defs><pattern id="grade" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#00ff41" stroke-opacity=".06"/></pattern><clipPath id="recorte"><path d="M11.0 1.0 H899.0 V33.0 L889.0 43.0 H1.0 V11.0 Z"/></clipPath></defs>
+<g clip-path="url(#recorte)"><rect width="900" height="44" fill="#020604"/><rect width="900" height="44" fill="url(#grade)"/></g>
+<path d="M11.0 1.0 H899.0 V33.0 L889.0 43.0 H1.0 V11.0 Z" fill="none" stroke="#00ff41" stroke-opacity=".35"/><path d="M1 22 V11 L11 1 H22 M899 22 V33 L889 43 H878" fill="none" stroke="#00ff41" stroke-width="2"/>
+<path d="M22 10 H50 V28 L44 34 H16 V16 Z" fill="#00ff41"/>
+<g font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace">
+<text x="33" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#020604">02</text>
+<text x="64" y="28" font-size="16" font-weight="700" letter-spacing="2.5" fill="#d7ffe0">SEGURANÇA DE DADOS</text>
+<text x="880" y="26" text-anchor="end" font-size="11" fill="#6fbf7f">// data security</text>
+</g>
+<path d="M298 22 H759" stroke="#00ff41" stroke-opacity=".25"/>
+<rect x="298" y="21" width="46" height="2" fill="#00ff41"><animate attributeName="x" values="298;713;298" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".2;1;.2" dur="3.5s" repeatCount="indefinite"/></rect>
+</svg>

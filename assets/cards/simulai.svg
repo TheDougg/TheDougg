@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170" width="300" height="170" role="img" aria-label="SimulAI Academy">
+<defs><filter id="fino" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="grade" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#00ff41" stroke-opacity=".06"/></pattern><linearGradient id="varre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00ff41" stop-opacity="0"/><stop offset="1" stop-color="#00ff41" stop-opacity=".12"/></linearGradient><clipPath id="recorte"><path d="M13.0 1.0 H299.0 V157.0 L287.0 169.0 H1.0 V13.0 Z"/></clipPath></defs>
+<g clip-path="url(#recorte)"><rect width="300" height="170" fill="#020604"/><rect width="300" height="170" fill="url(#grade)"/><rect width="300" height="36" fill="url(#varre)"><animateTransform attributeName="transform" type="translate" from="0 -36" to="0 170" dur="6s" repeatCount="indefinite"/></rect></g>
+<path d="M13.0 1.0 H299.0 V157.0 L287.0 169.0 H1.0 V13.0 Z" fill="none" stroke="#00ff41" stroke-opacity=".35"/><path d="M1 26 V13 L13 1 H26 M299 144 V157 L287 169 H274" fill="none" stroke="#00ff41" stroke-width="2"/>
+<g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<path d="M26 20 H58 V52 L52 58 H20 V26 Z" fill="#07130b" stroke="#00ff41" stroke-opacity=".55"/><svg x="24" y="24" width="30" height="30" viewBox="0 0 128 128">
+<rect width="128" height="128" rx="28" fill="#0e1f38"/>
+<g transform="translate(10 12) scale(.82)">
+<path fill="#ffffff" d="M87.92 20.31 L95.17 17.99 L79.84 34.51 A36.48 37.08 0 1 0 92.98 54.06 L108.13 35.82 L106.47 43.65 A52.62 53.37 0 1 1 87.92 20.31 Z"/>
+<path fill="#818cf8" d="M31.95 60.40 L41.62 51.14 L57.37 65.81 L106.85 12.47 A5.53 5.53 0 0 1 110.81 10.70 L122.75 10.51 L62.93 82.62 A7.19 7.19 0 0 1 52.05 82.82 Z"/>
+</g></svg>
+<text x="70" y="38" font-size="17" font-weight="700" fill="#d7ffe0">SimulAI Academy</text>
+<text x="70" y="55" font-size="10" font-weight="700" fill="#22d3ee" letter-spacing="1" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace">EDTECH · IA</text>
+<text x="282" y="26" text-anchor="end" font-size="10" fill="#3f6f4a" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace">PRD-01</text>
+<text x="20" y="90" font-size="12.5" fill="#a9d9b4">Estude com IA, não contra ela. Seu PDF</text><text x="20" y="107" font-size="12.5" fill="#a9d9b4">vira simulado, mapa mental e redação</text><text x="20" y="124" font-size="12.5" fill="#a9d9b4">corrigida no padrão ENEM.</text>
+<path d="M20 136 H280" stroke="#00ff41" stroke-opacity=".18"/>
+<circle cx="24" cy="151" r="3.5" fill="#00ff41"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>
+<text x="34" y="155" font-size="10.5" font-weight="700" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#00ff41" letter-spacing=".8">ONLINE</text>
+<text x="280" y="155" text-anchor="end" font-size="11" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#6fbf7f">simulaiacademy.com ↗</text>
+</g></svg>

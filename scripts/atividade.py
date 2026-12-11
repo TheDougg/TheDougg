@@ -18,11 +18,11 @@ def main():
         "ring": "00ff41",
         "fire": "00ff41",
         "currStreakLabel": "00ff41",
-        "sideLabels": "8b949e",
-        "currStreakNum": "8b949e",
-        "sideNums": "8b949e",
-        "dates": "8b949e",
-        "stroke": "30363d",
+        "sideLabels": "6fbf7f",
+        "currStreakNum": "d7ffe0",
+        "sideNums": "d7ffe0",
+        "dates": "6fbf7f",
+        "stroke": "1f5c2e",
         "locale": "pt_BR",
         # Uma URL nova em cada execução evita reutilizar uma resposta antiga.
         "v": str(int(agora.timestamp())),
@@ -45,9 +45,16 @@ def main():
     ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
     svg.set("viewBox", "0 0 495 220")
     svg.set("height", "220px")
+    # Mesmo painel do resto do perfil (scripts/gen_svgs.py): fundo preto, dois cantos chanfrados, linha neon.
+    # Fica escuro nos dois temas do GitHub, por isso o texto pode ser claro.
+    contorno = "M15 1 H494 V205 L480 219 H1 V15 Z"
+    svg.insert(0, ET.Element(f"{{{ns}}}path", {"d": contorno, "fill": "#020604", "stroke": "#00ff41", "stroke-opacity": ".35"}))
+    svg.insert(1, ET.Element(f"{{{ns}}}path", {
+        "d": "M1 33 V15 L15 1 H33 M494 187 V205 L480 219 H462", "fill": "none", "stroke": "#00ff41", "stroke-width": "2",
+    }))
     rodape = ET.SubElement(svg, f"{{{ns}}}text", {
-        "x": "247.5", "y": "211", "text-anchor": "middle", "fill": "#8b949e",
-        "font-family": "Segoe UI, Ubuntu, sans-serif", "font-size": "11",
+        "x": "247.5", "y": "208", "text-anchor": "middle", "fill": "#6fbf7f",
+        "font-family": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace", "font-size": "10.5",
     })
     rodape.text = "Atualizado em " + agora.strftime("%d/%m/%Y às %H:%M") + " · Brasília"
     destino = Path("dist/atividade.svg")

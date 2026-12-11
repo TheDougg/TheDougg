@@ -1,41 +1,69 @@
-"""Gera os SVGs animados do perfil (assets/). Rode: python scripts/gen_svgs.py"""
+"""Gera os SVGs animados do perfil (assets/). Rode: python scripts/gen_svgs.py
+
+Uma linguagem só para o perfil inteiro: painel escuro com dois cantos chanfrados, linha neon,
+texto monoespaçado. Os painéis são escuros nos dois temas do GitHub, como telas de terminal.
+"""
 import random
 import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
 ASSETS = Path(__file__).resolve().parent.parent / "assets"
-VIOLETA, CIANO = "#8b5cf6", "#22d3ee"
 FONT_MONO = "ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace"
 FONT_SANS = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
 
-TEMAS = {
-    "dark": dict(bg="#0d1117", card="#161b22", borda="#30363d", texto="#e6edf3",
-                 suave="#8b949e", token="#00ff41", acento="#3fb950"),
-    "light": dict(bg="#ffffff", card="#f6f8fa", borda="#d0d7de", texto="#1f2328",
-                  suave="#57606a", token="#16a34a", acento="#15803d"),
-}
+VERDE, VERDE_CLARO, SUAVE, APAGADO = "#00ff41", "#d7ffe0", "#6fbf7f", "#3f6f4a"
+CIANO, ALERTA, PRETO, PAINEL = "#22d3ee", "#ff2a6d", "#020604", "#07130b"
 
-
-def salvar(nome, conteudo):
-    ASSETS.joinpath(nome).parent.mkdir(parents=True, exist_ok=True)
-    ASSETS.joinpath(nome).write_text(conteudo, encoding="utf-8")
-
-
-def gradiente_girando(gid, cores, dur=6):
-    stops = "".join(f'<stop offset="{i / (len(cores) - 1):.2f}" stop-color="{c}"/>' for i, c in enumerate(cores))
-    return (f'<linearGradient id="{gid}" gradientUnits="objectBoundingBox">{stops}'
-            f'<animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" '
-            f'dur="{dur}s" repeatCount="indefinite"/></linearGradient>')
-
-
-# ---------------------------------------------------------------- estilo hacker (chuva Matrix)
-
-VERDE, VERDE_CLARO, PRETO = "#00ff41", "#d7ffe0", "#020604"
 FONT_CHUVA = "'MS Gothic','Hiragino Kaku Gothic ProN','Noto Sans Mono CJK JP',ui-monospace,monospace"
 CARACTERES = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789Z:・.=*+<>|"
 BRILHO = ('<filter id="brilho" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/>'
           '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+BRILHO_FINO = ('<filter id="fino" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/>'
+               '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>')
+GRADE = (f'<pattern id="grade" width="24" height="24" patternUnits="userSpaceOnUse">'
+         f'<path d="M24 0H0V24" fill="none" stroke="{VERDE}" stroke-opacity=".06"/></pattern>')
+VARRE = (f'<linearGradient id="varre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VERDE}" stop-opacity="0"/>'
+         f'<stop offset="1" stop-color="{VERDE}" stop-opacity=".12"/></linearGradient>')
+
+
+def salvar(nome, conteudo):
+    ASSETS.joinpath(nome).parent.mkdir(parents=True, exist_ok=True)
+    ASSETS.joinpath(nome).write_text(conteudo, encoding="utf-8", newline="\n")
+
+
+# ---------------------------------------------------------------- peças comuns
+
+def chanfro(w, h, c=14, m=1.0):
+    """Contorno do painel: cantos superior esquerdo e inferior direito cortados."""
+    return f"M{m + c} {m} H{w - m} V{h - m - c} L{w - m - c} {h - m} H{m} V{m + c} Z"
+
+
+def moldura(w, h, c=14, braco=18):
+    """Linha fina no contorno e reforço neon nos dois cantos cortados."""
+    return (f'<path d="{chanfro(w, h, c)}" fill="none" stroke="{VERDE}" stroke-opacity=".35"/>'
+            f'<path d="M1 {c + braco} V{c + 1} L{c + 1} 1 H{c + braco} M{w - 1} {h - c - braco} V{h - c - 1} '
+            f'L{w - c - 1} {h - 1} H{w - c - braco}" fill="none" stroke="{VERDE}" stroke-width="2"/>')
+
+
+def fundo(w, h, miolo=""):
+    """Fundo preto com grade, recortado no formato do painel. miolo = camadas extras (chuva, varredura)."""
+    return (f'<g clip-path="url(#recorte)"><rect width="{w}" height="{h}" fill="{PRETO}"/>'
+            f'<rect width="{w}" height="{h}" fill="url(#grade)"/>{miolo}</g>')
+
+
+def recorte(w, h, c=14):
+    return f'<clipPath id="recorte"><path d="{chanfro(w, h, c)}"/></clipPath>'
+
+
+def varredura(w, h, dur=6):
+    return (f'<rect width="{w}" height="36" fill="url(#varre)"><animateTransform attributeName="transform" '
+            f'type="translate" from="0 -36" to="0 {h}" dur="{dur}s" repeatCount="indefinite"/></rect>')
+
+
+def cursor():
+    return ('<tspan><animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" '
+            'repeatCount="indefinite"/> █</tspan>')
 
 
 def chuva(largura, altura, semente, passo=18, opacidade=1.0):
@@ -56,7 +84,30 @@ def chuva(largura, altura, semente, passo=18, opacidade=1.0):
     return f'<g font-family="{FONT_CHUVA}" font-size="15" opacity="{opacidade}">{"".join(colunas)}</g>'
 
 
+def logo(nome, x, y, tam):
+    """Logo vetorial embutido (o GitHub bloqueia imagem em data: dentro de SVG)."""
+    svg = (ASSETS / "logos" / f"{nome}.svg").read_text(encoding="utf-8")
+    viewbox = re.search(r'viewBox="([^"]+)"', svg).group(1)
+    miolo = svg[svg.index(">") + 1:svg.rindex("</svg>")]
+    return f'<svg x="{x}" y="{y}" width="{tam}" height="{tam}" viewBox="{viewbox}">{miolo}</svg>'
+
+
+def quebrar(texto, largura):
+    linhas, atual = [], ""
+    for p in texto.split():
+        if len(atual) + len(p) + 1 > largura and atual:
+            linhas.append(atual)
+            atual = p
+        else:
+            atual = f"{atual} {p}".strip()
+    return linhas + [atual]
+
+
+# ---------------------------------------------------------------- cabeçalho
+
 def cabecalho():
+    W, H, C = 900, 260, 20
+
     def entra(atraso, conteudo):
         # Sem animação o texto já aparece (opacidade base 1); com animação, entra subindo.
         dur, k = atraso + .7, atraso / (atraso + .7)
@@ -71,13 +122,13 @@ def cabecalho():
         f'<g opacity="0" fill="{cor}"><animate attributeName="opacity" values="0;0;.8;0;.6;0" '
         f'keyTimes="0;.9;.91;.93;.95;1" dur="6s" repeatCount="indefinite"/>'
         f'{nome.format(extra=f" transform=\"translate({dx} 0)\"")}</g>'
-        for cor, dx in (("#ff2a6d", -3), ("#05d9e8", 3)))
+        for cor, dx in ((ALERTA, -3), ("#05d9e8", 3)))
 
     numeros = [("3", "produtos no ar"), ("2FA · Argon2 · LGPD", "segurança por padrão"), ("TS · Py · Java", "no dia a dia")]
     stats, x = "", 48
     for i, (n, rotulo) in enumerate(numeros):
         stats += entra(.9 + i * .15, f'<text x="{x}" y="212" font-size="22" font-weight="800" fill="{VERDE_CLARO}">{n}</text>'
-                                     f'<text x="{x}" y="232" font-size="12" fill="#6fbf7f" font-family="{FONT_MONO}">{rotulo}</text>')
+                                     f'<text x="{x}" y="232" font-size="12" fill="{SUAVE}" font-family="{FONT_MONO}">{rotulo}</text>')
         x += 46 + max(len(n) * 13, len(rotulo) * 7.4)
         if i < len(numeros) - 1:
             stats += entra(.9 + i * .15, f'<rect x="{x - 22}" y="194" width="1" height="40" fill="{VERDE}" opacity=".3"/>')
@@ -91,23 +142,17 @@ def cabecalho():
         tiles += (f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" '
                   f'dur="4.5s" begin="-{i * 1.5}s" repeatCount="indefinite" calcMode="spline" '
                   f'keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>'
-                  f'<rect x="{x}" y="{y}" width="70" height="70" rx="18" fill="#07130b" stroke="{VERDE}" stroke-opacity=".55"/>'
-                  f'{logo(nome_logo, x + 7, y + 7, 56)}'
-                  f'<text x="{x + 35}" y="{y + 88}" text-anchor="middle" font-size="11" font-family="{FONT_MONO}" fill="#6fbf7f">{rotulo}</text></g>')
+                  f'<path d="M{x + 10} {y} H{x + 70} V{y + 60} L{x + 60} {y + 70} H{x} V{y + 10} Z" fill="{PAINEL}" stroke="{VERDE}" stroke-opacity=".55"/>'
+                  f'{logo(nome_logo, x + 9, y + 9, 52)}'
+                  f'<text x="{x + 35}" y="{y + 88}" text-anchor="middle" font-size="11" font-family="{FONT_MONO}" fill="{SUAVE}">{rotulo}</text></g>')
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="Douglas Henrique, dev full stack e segurança de dados">
-<defs>{BRILHO}
+    camadas = chuva(W, H, 7) + f'<rect width="{W}" height="{H}" fill="url(#veu)"/>' + varredura(W, H, 5)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Douglas Henrique, dev full stack e segurança de dados">
+<defs>{BRILHO}{GRADE}{VARRE}{recorte(W, H, C)}
 <linearGradient id="veu" x1="0" x2="1"><stop offset="0" stop-color="{PRETO}" stop-opacity=".92"/><stop offset=".55" stop-color="{PRETO}" stop-opacity=".7"/><stop offset="1" stop-color="{PRETO}" stop-opacity=".25"/></linearGradient>
-<linearGradient id="varre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VERDE}" stop-opacity="0"/><stop offset="1" stop-color="{VERDE}" stop-opacity=".12"/></linearGradient>
-<clipPath id="moldura"><rect x="1" y="1" width="898" height="258" rx="20"/></clipPath>
 </defs>
-<g clip-path="url(#moldura)">
-<rect width="900" height="260" fill="{PRETO}"/>
-{chuva(900, 260, 7)}
-<rect width="900" height="260" fill="url(#veu)"/>
-<rect width="900" height="40" fill="url(#varre)"><animateTransform attributeName="transform" type="translate" from="0 -40" to="0 260" dur="5s" repeatCount="indefinite"/></rect>
-</g>
-<rect x="1" y="1" width="898" height="258" rx="20" fill="none" stroke="{VERDE}" stroke-opacity=".35"/>
+{fundo(W, H, camadas)}
+{moldura(W, H, C, 26)}
 <g font-family="{FONT_SANS}">
 {entra(.1, f'<text x="48" y="68" font-size="13" font-weight="700" letter-spacing="2" fill="{VERDE}" font-family="{FONT_MONO}">[ DEV FULL STACK · SEGURANÇA DE DADOS ]</text>')}
 {entra(.3, f'{glitch}<g fill="{VERDE}" filter="url(#brilho)">{nome.format(extra="")}</g>')}
@@ -121,7 +166,46 @@ def cabecalho():
     salvar("cabecalho.svg", svg)
 
 
+# ---------------------------------------------------------------- faixas de seção
+
+SECOES = [
+    ("quem", "00", "Quem está aí?", "who's there"),
+    ("produtos", "01", "Produtos que construí", "products"),
+    ("seguranca", "02", "Segurança de dados", "data security"),
+    ("open-source", "03", "Open source", "plugins · Camunda Modeler"),
+    ("fluxo", "04", "Como eu trabalho", "em BPMN, claro"),
+    ("jogo", "05", "Jogue comigo", "jogo da velha vs. bot"),
+    ("stack", "06", "Stack", "ferramentas"),
+    ("atividade", "07", "Atividade", "github activity"),
+]
+
+
+def secao(nome, numero, titulo, nota):
+    W, H, C = 900, 44, 10
+    texto = titulo.upper()
+    fim_titulo = 64 + len(texto) * 12.2
+    ini_nota = 880 - (len(nota) + 3) * 6.7
+    x1, x2 = fim_titulo + 14, ini_nota - 14
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{escape(titulo)}">
+<defs>{GRADE}{recorte(W, H, C)}</defs>
+{fundo(W, H)}
+{moldura(W, H, C, 12)}
+<path d="M22 10 H50 V28 L44 34 H16 V16 Z" fill="{VERDE}"/>
+<g font-family="{FONT_MONO}">
+<text x="33" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="{PRETO}">{numero}</text>
+<text x="64" y="28" font-size="16" font-weight="700" letter-spacing="2.5" fill="{VERDE_CLARO}">{escape(texto)}</text>
+<text x="880" y="26" text-anchor="end" font-size="11" fill="{SUAVE}">// {escape(nota)}</text>
+</g>
+<path d="M{x1:.0f} 22 H{x2:.0f}" stroke="{VERDE}" stroke-opacity=".25"/>
+<rect x="{x1:.0f}" y="21" width="46" height="2" fill="{VERDE}"><animate attributeName="x" values="{x1:.0f};{x2 - 46:.0f};{x1:.0f}" dur="7s" repeatCount="indefinite"/><animate attributeName="opacity" values=".2;1;.2" dur="3.5s" repeatCount="indefinite"/></rect>
+</svg>'''
+    salvar(f"secoes/{nome}.svg", svg)
+
+
+# ---------------------------------------------------------------- segurança
+
 def seguranca():
+    W, H, C = 900, 250, 18
     itens = [
         ("senhas com hash Argon2 / bcrypt", "nunca texto puro"),
         ("login com 2FA + JWT", "token assinado"),
@@ -139,28 +223,28 @@ def seguranca():
             f'<g><animate attributeName="opacity" values="0;1;1" keyTimes="0;{t / T:.3f};1" dur="{T}s" '
             f'repeatCount="indefinite" calcMode="discrete"/>'
             f'<text x="{x0}" y="{y0 + i * lh}"><tspan fill="{VERDE}" font-weight="700">[ OK ]</tspan>'
-            f'<tspan fill="#d7ffe0" dx="10">{escape(oque)}</tspan><tspan fill="#5f9e6c" dx="10">// {escape(nota)}</tspan></text></g>')
+            f'<tspan fill="{VERDE_CLARO}" dx="10">{escape(oque)}</tspan><tspan fill="#5f9e6c" dx="10">// {escape(nota)}</tspan></text></g>')
     t_fim = .6 + len(itens) * .55
     status = (f'<g><animate attributeName="opacity" values="0;1;1" keyTimes="0;{t_fim / T:.3f};1" dur="{T}s" '
               f'repeatCount="indefinite" calcMode="discrete"/>'
               f'<text x="{x0}" y="{y0 + len(itens) * lh + 14}" fill="{VERDE}" font-weight="700" filter="url(#brilho)">&gt; {len(itens)} controles em produção · achou falha? SECURITY.md'
-              f'<tspan><animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" repeatCount="indefinite"/> █</tspan></text></g>')
+              f'{cursor()}</text></g>')
 
     escudo = "M150 40 L222 66 V122 C222 166 192 196 150 214 C108 196 78 166 78 122 V66 Z"
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" width="900" height="250" role="img" aria-label="Checklist de segurança de dados">
-<defs>{BRILHO}<clipPath id="moldura"><rect x="1" y="1" width="898" height="248" rx="18"/></clipPath>
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Checklist de segurança de dados">
+<defs>{BRILHO}{GRADE}{recorte(W, H, C)}
 <clipPath id="escudo"><path d="{escudo}"/></clipPath>
 <linearGradient id="feixe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VERDE}" stop-opacity="0"/><stop offset="1" stop-color="{VERDE}" stop-opacity=".55"/></linearGradient></defs>
-<g clip-path="url(#moldura)"><rect width="900" height="250" fill="{PRETO}"/>{chuva(900, 250, 21, 22, .16)}</g>
-<rect x="1" y="1" width="898" height="248" rx="18" fill="none" stroke="{VERDE}" stroke-opacity=".35"/>
+{fundo(W, H, chuva(W, H, 21, 22, .16))}
+{moldura(W, H, C, 24)}
 <circle cx="150" cy="127" r="80" fill="none" stroke="{VERDE}" stroke-width="1.5"><animate attributeName="r" values="80;112" dur="2.4s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".6;0" dur="2.4s" repeatCount="indefinite"/></circle>
-<path d="{escudo}" fill="#07130b" stroke="{VERDE}" stroke-width="2.5" filter="url(#brilho)"/>
+<path d="{escudo}" fill="{PAINEL}" stroke="{VERDE}" stroke-width="2.5" filter="url(#brilho)"/>
 <g clip-path="url(#escudo)"><rect x="70" y="0" width="160" height="34" fill="url(#feixe)"><animateTransform attributeName="transform" type="translate" values="0 6;0 190;0 6" dur="3s" repeatCount="indefinite"/></rect></g>
 <rect x="126" y="118" width="48" height="40" rx="6" fill="{VERDE}"/>
 <path d="M135 118 V106 A15 15 0 0 1 165 106 V118" fill="none" stroke="{VERDE}" stroke-width="6"/>
 <circle cx="150" cy="134" r="5" fill="{PRETO}"/><rect x="148" y="136" width="4" height="12" rx="2" fill="{PRETO}"/>
 <g font-family="{FONT_MONO}" font-size="14">
-<text x="{x0}" y="42" fill="#6fbf7f">$ ./auditoria --produtos simulai,datalock,dividiu</text>
+<text x="{x0}" y="42" fill="{SUAVE}">$ ./auditoria --produtos simulai,datalock,dividiu</text>
 {"".join(linhas)}{status}
 </g></svg>'''
     salvar("seguranca.svg", svg)
@@ -168,165 +252,187 @@ def seguranca():
 
 # ---------------------------------------------------------------- fluxo BPMN
 
-def fluxo(tema):
-    c = TEMAS[tema]
+def fluxo():
+    """O caminho que o histórico no GitHub mostra: branch feat/fix, PR com título FEAT/FIX,
+    portões de CI (testes, integração, navegador, migração de banco), revisão e deploy automático."""
+    W, H, C = 900, 250, 18
+    Y = 122  # linha principal
 
-    def tarefa(x, y, w, h, linhas, tag=None):
-        meio = y + h / 2 - (len(linhas) - 1) * 8 + 5
-        txt = "".join(f'<text x="{x + w / 2}" y="{meio + i * 16}" text-anchor="middle">{escape(l)}</text>'
-                      for i, l in enumerate(linhas))
-        marca = f'<text x="{x + 8}" y="{y + 15}" font-size="10" fill="{c["acento"]}">{tag}</text>' if tag else ""
-        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="{c["card"]}" '
-                f'stroke="{c["suave"]}" stroke-width="1.6"/>{marca}{txt}')
+    def no(x, w, titulo, nota):
+        y, h = Y - 28, 56
+        return (f'<path d="M{x + 8} {y} H{x + w} V{y + h - 8} L{x + w - 8} {y + h} H{x} V{y + 8} Z" fill="{PAINEL}" stroke="{VERDE}" stroke-opacity=".7" stroke-width="1.3"/>'
+                f'<text x="{x + w / 2}" y="{Y - 3}" text-anchor="middle" font-size="12" font-weight="700" fill="{VERDE_CLARO}" letter-spacing=".8">{escape(titulo)}</text>'
+                f'<text x="{x + w / 2}" y="{Y + 14}" text-anchor="middle" font-size="11" fill="{SUAVE}">{escape(nota)}</text>')
 
-    def gateway(cx, cy, simbolo):
-        return (f'<path d="M{cx} {cy - 25} L{cx + 25} {cy} L{cx} {cy + 25} L{cx - 25} {cy} Z" fill="{c["card"]}" '
-                f'stroke="{c["suave"]}" stroke-width="1.6"/>'
-                f'<text x="{cx}" y="{cy + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="{c["suave"]}">{simbolo}</text>')
+    seta = f'stroke="{VERDE}" stroke-opacity=".6" stroke-width="1.4" fill="none" marker-end="url(#seta)"'
+    setas = [f"M41 {Y} H54", f"M156 {Y} H170", f"M272 {Y} H286", f"M388 {Y} H402", f"M504 {Y} H518",
+             f"M568 {Y} H602", f"M704 {Y} H718", f"M836 {Y} H851"]
+    volta = f"M544 {Y + 24} V198 H338 V{Y + 32}"
+    caminho_a = f"M28 {Y} H866"
+    caminho_b = f"M28 {Y} H544 V198 H338 V{Y} H866"  # CI vermelho: volta, corrige e passa de novo
 
-    # O desenho segue o que os repositórios mostram: toda mudança vira branch feat/ ou fix/, PR com título
-    # FEAT/FIX, portões de CI (testes, integração, navegador, migração de banco), revisão e deploy automático.
-    seta = f'stroke="{c["suave"]}" stroke-width="1.6" fill="none" marker-end="url(#seta)"'
-    fluxos = ["M45 130 H59", "M161 130 H175", "M277 130 H291", "M393 130 H407", "M509 130 H523",
-              "M575 130 H609", "M711 130 H725", "M837 130 H851", "M550 155 V205 H343 V162"]
-    caminho_a = "M30 130 H868"
-    caminho_b = "M30 130 H550 V205 H343 V130 H868"  # CI vermelho: volta, corrige e passa de novo
-
-    def token(caminho, ativo_em_cima):
-        op = "1;0" if ativo_em_cima else "0;1"
-        return (f'<g><animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" '
-                f'keyTimes="0;.5" values="{op}"/>'
-                f'<circle r="13" fill="{c["token"]}" opacity=".25"><animate attributeName="r" values="9;15;9" dur="1.2s" repeatCount="indefinite"/></circle>'
-                f'<circle r="7" fill="{c["token"]}"/>'
+    def token(caminho, primeiro):
+        op = "1;0" if primeiro else "0;1"
+        return (f'<g><animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.5" values="{op}"/>'
+                f'<circle r="12" fill="{VERDE}" opacity=".22"><animate attributeName="r" values="8;14;8" dur="1.2s" repeatCount="indefinite"/></circle>'
+                f'<circle r="5.5" fill="{VERDE_CLARO}" filter="url(#fino)"/>'
                 f'<animateMotion dur="12s" repeatCount="indefinite" path="{caminho}" calcMode="linear"/></g>')
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 72 900 172" width="900" height="172" role="img" aria-label="Fluxo BPMN de como eu trabalho">
-<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{c["suave"]}"/></marker></defs>
-<g font-family="{FONT_SANS}" font-size="13" fill="{c["texto"]}">
-<circle cx="30" cy="130" r="15" fill="{c["card"]}" stroke="{c["suave"]}" stroke-width="1.6"/>
-<text x="30" y="168" text-anchor="middle" font-size="12" fill="{c["suave"]}">demanda</text>
-{tarefa(61, 100, 100, 60, ["Entender", "o processo"])}
-<text x="111" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="{c["acento"]}" letter-spacing=".6">BPMN · DMN</text>
-{tarefa(177, 100, 100, 60, ["Branch curta", "feat/ · fix/"])}
-{tarefa(293, 100, 100, 60, ["Código", "+ testes"])}
-{tarefa(409, 100, 100, 60, ["Abrir PR", "FEAT · FIX"])}
-{gateway(550, 130, "×")}
-<text x="550" y="92" text-anchor="middle" font-size="12" fill="{c["suave"]}">CI verde?</text>
-<text x="581" y="122" font-size="11" fill="{c["acento"]}">sim</text>
-<text x="558" y="178" font-size="11" fill="{c["acento"]}">não</text>
-<text x="446" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="{c["acento"]}" letter-spacing=".4">testes · integração · navegador · migração de banco</text>
-{tarefa(611, 100, 100, 60, ["Revisão", "de código"])}
-{tarefa(727, 100, 110, 60, ["Merge e deploy", "automático"])}
-<circle cx="868" cy="130" r="15" fill="{c["card"]}" stroke="{c["texto"]}" stroke-width="4"/>
-<text x="868" y="168" text-anchor="middle" font-size="12" fill="{c["suave"]}">produção</text>
-{"".join(f'<path d="{d}" {seta}/>' for d in fluxos)}
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Fluxo BPMN de como eu trabalho">
+<defs>{BRILHO_FINO}{GRADE}{VARRE}{recorte(W, H, C)}
+<marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{VERDE}" fill-opacity=".8"/></marker>
+<marker id="seta-volta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{ALERTA}"/></marker></defs>
+{fundo(W, H, varredura(W, H, 8))}
+{moldura(W, H, C, 24)}
+<g font-family="{FONT_MONO}">
+<text x="26" y="40" font-size="13" fill="{SUAVE}">$ fluxo --real<tspan fill="{APAGADO}">   # tirado do meu histórico no GitHub, não de um manual</tspan></text>
+<text x="874" y="40" text-anchor="end" font-size="12" font-weight="700" fill="{VERDE}">150 PRs · 120+ revisões</text>
+<circle cx="28" cy="{Y}" r="13" fill="{PAINEL}" stroke="{VERDE}" stroke-width="1.4"/>
+<text x="28" y="{Y + 34}" text-anchor="middle" font-size="10.5" fill="{SUAVE}">demanda</text>
+{no(56, 100, "ENTENDER", "o processo")}
+<text x="106" y="{Y + 46}" text-anchor="middle" font-size="10.5" font-weight="700" fill="{CIANO}" letter-spacing=".6">BPMN · DMN</text>
+{no(172, 100, "BRANCH", "feat/ · fix/")}
+{no(288, 100, "CÓDIGO", "+ testes")}
+{no(404, 100, "PULL REQUEST", "FEAT · FIX")}
+<path d="M544 {Y - 24} L568 {Y} L544 {Y + 24} L520 {Y} Z" fill="{PAINEL}" stroke="{CIANO}" stroke-width="1.4"/>
+<text x="544" y="{Y + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="{CIANO}">×</text>
+<text x="544" y="{Y - 34}" text-anchor="middle" font-size="11" font-weight="700" fill="{CIANO}" letter-spacing=".6">CI VERDE?</text>
+<text x="574" y="{Y - 8}" font-size="10.5" fill="{VERDE}">sim</text>
+<text x="552" y="{Y + 46}" font-size="10.5" fill="{ALERTA}">não: corrige</text>
+{no(604, 100, "REVISÃO", "de código")}
+{no(720, 116, "MERGE", "deploy automático")}
+<circle cx="866" cy="{Y}" r="13" fill="{PAINEL}" stroke="{VERDE_CLARO}" stroke-width="3.5"/>
+<text x="866" y="{Y + 34}" text-anchor="middle" font-size="10.5" fill="{SUAVE}">produção</text>
+{"".join(f'<path d="{d}" {seta}/>' for d in setas)}
+<path d="{volta}" fill="none" stroke="{ALERTA}" stroke-opacity=".8" stroke-width="1.3" stroke-dasharray="5 5" marker-end="url(#seta-volta)"><animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1.2s" repeatCount="indefinite"/></path>
+<text x="441" y="224" text-anchor="middle" font-size="11" fill="{SUAVE}">portões do CI: <tspan fill="{CIANO}" font-weight="700">testes · integração · navegador · migração de banco</tspan></text>
 {token(caminho_a, True)}{token(caminho_b, False)}
 </g></svg>'''
-    salvar(f"fluxo-{tema}.svg", svg)
+    salvar("fluxo.svg", svg)
 
 
 # ---------------------------------------------------------------- cards
 
-def quebrar(texto, largura):
-    linhas, atual = [], ""
-    for p in texto.split():
-        if len(atual) + len(p) + 1 > largura and atual:
-            linhas.append(atual)
-            atual = p
-        else:
-            atual = f"{atual} {p}".strip()
-    return linhas + [atual]
-
-
-def logo(nome, x, y, tam):
-    """Logo vetorial embutido (o GitHub bloqueia imagem em data: dentro de SVG)."""
-    svg = (ASSETS / "logos" / f"{nome}.svg").read_text(encoding="utf-8")
-    viewbox = re.search(r'viewBox="([^"]+)"', svg).group(1)
-    miolo = svg[svg.index(">") + 1:svg.rindex("</svg>")]
-    return f'<svg x="{x}" y="{y}" width="{tam}" height="{tam}" viewBox="{viewbox}">{miolo}</svg>'
-
-
 GLIFOS = {
-    "re-xlsx": "M31 33h20v16h-20z M31 38.4h20 M31 43.7h20 M38 33v16",  # planilha
-    "re-lint": "M31 42l7 7 13-15",  # visto
-    "re-docs": "M32 34h18 M32 41h18 M32 48h11",  # linhas de texto
+    "re-xlsx": "M29 31h20v16h-20z M29 36.4h20 M29 41.7h20 M36 31v16",  # planilha
+    "re-lint": "M29 40l7 7 13-15",  # visto
+    "re-docs": "M30 32h18 M30 39h18 M30 46h11",  # linhas de texto
 }
 
 
 def icone(nome, titulo):
+    base = f'<path d="M26 20 H58 V52 L52 58 H20 V26 Z" fill="{PAINEL}" stroke="{VERDE}" stroke-opacity=".55"/>'
     if (ASSETS / "logos" / f"{nome}.svg").exists():
-        return logo(nome, 22, 22, 38)
+        return base + logo(nome, 24, 24, 30)
     if nome in GLIFOS:
-        # traço escuro: branco some em cima do verde neon
-        return (f'<rect x="22" y="22" width="38" height="38" rx="10" fill="url(#ic)"/>'
-                f'<path d="{GLIFOS[nome]}" fill="none" stroke="{PRETO}" stroke-width="2.6" '
-                f'stroke-linecap="round" stroke-linejoin="round"/>')
-    return (f'<rect x="22" y="22" width="38" height="38" rx="10" fill="url(#ic)"/>'
-            f'<text x="41" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">{escape(titulo[0])}</text>')
+        return base + (f'<path d="{GLIFOS[nome]}" fill="none" stroke="{VERDE}" stroke-width="2.4" '
+                       f'stroke-linecap="round" stroke-linejoin="round" filter="url(#fino)"/>')
+    return base + f'<text x="39" y="46" text-anchor="middle" font-size="19" font-weight="800" fill="{VERDE}">{escape(titulo[0])}</text>'
 
 
-def card(nome, tema, titulo, tag, descricao, rodape, cores, tag_claro):
-    c = TEMAS[tema]
-    linhas = quebrar(descricao, 36)
-    desc = "".join(f'<text x="22" y="{92 + i * 18}" font-size="13" fill="{c["suave"]}">{escape(l)}</text>'
+def card(nome, codigo, titulo, tag, descricao, estado, rodape):
+    W, H, C = 300, 170, 12
+    linhas = quebrar(descricao, 38)
+    desc = "".join(f'<text x="20" y="{90 + i * 17}" font-size="12.5" fill="#a9d9b4">{escape(l)}</text>'
                    for i, l in enumerate(linhas[:3]))
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170" width="300" height="170" role="img" aria-label="{escape(titulo)}">
-<defs>{gradiente_girando("b", cores + [cores[0]], 5)}
-<linearGradient id="ic" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{cores[0]}"/><stop offset="1" stop-color="{cores[1]}"/></linearGradient></defs>
-<rect x="1.5" y="1.5" width="297" height="167" rx="16" fill="{c["bg"]}" stroke="url(#b)" stroke-width="2"/>
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{escape(titulo)}">
+<defs>{BRILHO_FINO}{GRADE}{VARRE}{recorte(W, H, C)}</defs>
+{fundo(W, H, varredura(W, H, 6))}
+{moldura(W, H, C, 14)}
 <g font-family="{FONT_SANS}">
 {icone(nome, titulo)}
-<text x="72" y="40" font-size="17" font-weight="700" fill="{c["texto"]}">{escape(titulo)}</text>
-<text x="72" y="58" font-size="11" font-weight="600" fill="{tag_claro if tema == "light" else cores[1]}" letter-spacing=".6">{escape(tag.upper())}</text>
+<text x="70" y="38" font-size="17" font-weight="700" fill="{VERDE_CLARO}">{escape(titulo)}</text>
+<text x="70" y="55" font-size="10" font-weight="700" fill="{CIANO}" letter-spacing="1" font-family="{FONT_MONO}">{escape(tag.upper())}</text>
+<text x="282" y="26" text-anchor="end" font-size="10" fill="{APAGADO}" font-family="{FONT_MONO}">{codigo}</text>
 {desc}
-<text x="22" y="152" font-size="12" font-weight="600" fill="{c["texto"]}">{escape(rodape)} ↗</text>
-<circle cx="276" cy="148" r="4" fill="#3fb950"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>
+<path d="M20 136 H280" stroke="{VERDE}" stroke-opacity=".18"/>
+<circle cx="24" cy="151" r="3.5" fill="{VERDE}"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>
+<text x="34" y="155" font-size="10.5" font-weight="700" font-family="{FONT_MONO}" fill="{VERDE}" letter-spacing=".8">{estado}</text>
+<text x="280" y="155" text-anchor="end" font-size="11" font-family="{FONT_MONO}" fill="{SUAVE}">{escape(rodape)} ↗</text>
 </g></svg>'''
-    salvar(f"cards/{nome}-{tema}.svg", svg)
+    salvar(f"cards/{nome}.svg", svg)
 
 
 CARDS = [
-    ("simulai", "SimulAI Academy", "Edtech · IA",
+    ("simulai", "PRD-01", "SimulAI Academy", "Edtech · IA",
      "Estude com IA, não contra ela. Seu PDF vira simulado, mapa mental e redação corrigida no padrão ENEM.",
-     "simulaiacademy.com", ["#8b5cf6", "#ec4899"], "#6d28d9"),
-    ("datalock", "DataLock", "Cibersegurança · LGPD",
+     "ONLINE", "simulaiacademy.com"),
+    ("datalock", "PRD-02", "DataLock", "Cibersegurança · LGPD",
      "Proteção avançada de dados e adequação à LGPD para empresas.",
-     "datalock.com.br", ["#0ea5e9", "#22c55e"], "#0369a1"),
-    ("dividiu", "Dividiu", "App · Pix",
+     "ONLINE", "datalock.com.br"),
+    ("dividiu", "PRD-03", "Dividiu", "App · Pix",
      "Juntou a galera, dividiu a conta. Rateio automático, comprovante e cobrança no Pix.",
-     "dividiu.app", ["#f59e0b", "#ef4444"], "#b45309"),
-    ("re-xlsx", "re-xlsx", "Plugin Camunda Modeler",
+     "ONLINE", "dividiu.app"),
+    ("re-xlsx", "OSS-01", "re-xlsx", "Plugin Camunda Modeler",
      "Excel ⇄ tabelas de decisão DMN, com tipos FEEL e hit policy configurável.",
-     "github.com/TheDougg", ["#00ff41", "#22d3ee"], "#15803d"),
-    ("re-lint", "re-lint", "Plugin Camunda Modeler",
+     "OPEN SOURCE", "github"),
+    ("re-lint", "OSS-02", "re-lint", "Plugin Camunda Modeler",
      "Valida convenções do BPMN e marca os problemas direto no diagrama.",
-     "github.com/TheDougg", ["#00ff41", "#22d3ee"], "#15803d"),
-    ("re-docs", "re-docs", "Plugin Camunda Modeler",
+     "OPEN SOURCE", "github"),
+    ("re-docs", "OSS-03", "re-docs", "Plugin Camunda Modeler",
      "Documentação do processo com busca e exportação em HTML, Markdown, PNG e SVG.",
-     "github.com/TheDougg", ["#00ff41", "#22d3ee"], "#15803d"),
+     "OPEN SOURCE", "github"),
 ]
+
+
+# ---------------------------------------------------------------- stack
+
+STACK = [
+    ("front", ["TypeScript", "JavaScript", "React", "Vite", "Tailwind", "HTML", "CSS"]),
+    ("back", ["Node.js", "Express", "Fastify", "Prisma", "Zod", "Python", "Java", "MySQL"]),
+    ("infra", ["Git", "GitHub Actions", "Docker", "Vitest", "Camunda", "Postman"]),
+]
+DIA_A_DIA = {"TypeScript", "React", "Node.js", "Prisma", "Camunda"}
+
+
+def stack():
+    W, H, C = 900, 184, 18
+    linhas, n = "", 0
+    for i, (grupo, itens) in enumerate(STACK):
+        y = 62 + i * 38
+        linhas += f'<text x="26" y="{y + 17}" font-size="12" fill="{SUAVE}">{grupo}/</text>'
+        x = 92
+        for item in itens:
+            w = round(len(item) * 7.3 + 22)
+            forte = item in DIA_A_DIA
+            dur = 1 + n * .07
+            linhas += (
+                f'<g><animate attributeName="opacity" values="0;0;1" keyTimes="0;{(dur - .4) / dur:.3f};1" dur="{dur:.2f}s" fill="freeze"/>'
+                f'<path d="M{x + 5} {y} H{x + w} V{y + 21} L{x + w - 5} {y + 26} H{x} V{y + 5} Z" '
+                f'fill="{VERDE if forte else PAINEL}" stroke="{VERDE}" stroke-opacity="{1 if forte else .5}"/>'
+                f'<text x="{x + w / 2}" y="{y + 17.5}" text-anchor="middle" font-size="12" '
+                f'font-weight="{700 if forte else 400}" fill="{PRETO if forte else VERDE_CLARO}">{escape(item)}</text></g>')
+            x += w + 8
+            n += 1
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Stack">
+<defs>{GRADE}{VARRE}{recorte(W, H, C)}</defs>
+{fundo(W, H, varredura(W, H, 7))}
+{moldura(W, H, C, 24)}
+<g font-family="{FONT_MONO}">
+<text x="26" y="40" font-size="13" fill="{SUAVE}">$ stack --list{cursor()}</text>
+<path d="M770 28 H784 V37 L780 41 H766 V32 Z" fill="{VERDE}"/>
+<text x="874" y="39" text-anchor="end" font-size="11" fill="{SUAVE}">no dia a dia</text>
+{linhas}
+</g></svg>'''
+    salvar("stack.svg", svg)
 
 
 # ---------------------------------------------------------------- jogo da velha
 
-PECAS = {
-    "dark": dict(fundo="#161b22", borda="#30363d", x=("#00ff41", "#16a34a"), o=CIANO, pisca="#00ff41"),
-    "light": dict(fundo="#f6f8fa", borda="#d0d7de", x=("#16a34a", "#15803d"), o="#0891b2", pisca="#16a34a"),
-}
-
-
 def pecas():
-    abre = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">'
-    for tema, c in PECAS.items():
-        sufixo = "" if tema == "dark" else "-light"
-        base = f'<rect x="3" y="3" width="74" height="74" rx="14" fill="{c["fundo"]}" stroke="{c["borda"]}" stroke-width="2"/>'
-        defs = (f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c["x"][0]}"/>'
-                f'<stop offset="1" stop-color="{c["x"][1]}"/></linearGradient></defs>')
-        salvar(f"velha/x{sufixo}.svg", f'{abre}{defs}{base}<path d="M26 26 L54 54 M54 26 L26 54" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/></svg>')
-        salvar(f"velha/o{sufixo}.svg", f'{abre}{base}<circle cx="40" cy="40" r="15" fill="none" stroke="{c["o"]}" stroke-width="8"/></svg>')
-        salvar(f"velha/vazio{sufixo}.svg",
-               f'{abre}{base}<path d="M40 33 V47 M33 40 H47" stroke="{c["borda"]}" stroke-width="3" stroke-linecap="round">'
-               f'<animate attributeName="stroke" values="{c["borda"]};{c["pisca"]};{c["borda"]}" dur="2.4s" repeatCount="indefinite"/></path></svg>')
+    def peca(miolo):
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80"><defs>{BRILHO_FINO}</defs>'
+                f'<path d="M12 3 H77 V68 L68 77 H3 V12 Z" fill="{PRETO}" stroke="{VERDE}" stroke-opacity=".4" stroke-width="1.5"/>'
+                f'<path d="M3 26 V12 L12 3 H26 M77 54 V68 L68 77 H54" fill="none" stroke="{VERDE}" stroke-width="2"/>'
+                f'{miolo}</svg>')
+
+    salvar("velha/x.svg", peca(f'<path d="M27 27 L53 53 M53 27 L27 53" stroke="{VERDE}" stroke-width="7" stroke-linecap="round" filter="url(#fino)"/>'))
+    salvar("velha/o.svg", peca(f'<circle cx="40" cy="40" r="15" fill="none" stroke="{CIANO}" stroke-width="7" filter="url(#fino)"/>'))
+    salvar("velha/vazio.svg", peca(
+        f'<circle cx="40" cy="40" r="15" fill="none" stroke="{VERDE}" stroke-opacity=".25" stroke-dasharray="3 5">'
+        f'<animateTransform attributeName="transform" type="rotate" from="0 40 40" to="360 40 40" dur="12s" repeatCount="indefinite"/></circle>'
+        f'<path d="M40 33 V47 M33 40 H47" stroke="{VERDE}" stroke-width="2.5" stroke-linecap="round">'
+        f'<animate attributeName="stroke-opacity" values=".35;1;.35" dur="2.4s" repeatCount="indefinite"/></path>'))
 
 
 # ---------------------------------------------------------------- selos de contato
@@ -359,26 +465,28 @@ def selos():
 
 # ---------------------------------------------------------------- rodapé
 
-def rodape(tema):
-    a = "M0 40 C150 10 300 70 450 40 C600 10 750 70 900 40 V90 H0 Z"
-    b = "M0 40 C150 70 300 10 450 40 C600 70 750 10 900 40 V90 H0 Z"
-    borda, meio = ("#003b12", "#00ff41") if tema == "dark" else ("#dcfce7", "#22c55e")
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 90" width="900" height="90" preserveAspectRatio="none">
-<defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="{borda}"/><stop offset=".5" stop-color="{meio}"/><stop offset="1" stop-color="{borda}"/></linearGradient></defs>
-<path d="{a}" fill="url(#w)" opacity=".35"><animate attributeName="d" values="{a};{b};{a}" dur="7s" repeatCount="indefinite"/></path>
-<path d="{b}" fill="url(#w)" opacity=".6" transform="translate(0 14)"><animate attributeName="d" values="{b};{a};{b}" dur="9s" repeatCount="indefinite"/></path>
+def rodape():
+    W, H, C = 900, 54, 12
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Fim da transmissão">
+<defs>{GRADE}{recorte(W, H, C)}</defs>
+{fundo(W, H, chuva(W, H, 33, 22, .22))}
+{moldura(W, H, C, 14)}
+<rect x="240" y="14" width="420" height="26" fill="{PRETO}" opacity=".85"/>
+<text x="450" y="32" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" fill="{SUAVE}"><tspan fill="{VERDE}" font-weight="700">[ EOF ]</tspan> conexão encerrada · thanks for stopping by{cursor()}</text>
 </svg>'''
-    salvar("rodape.svg" if tema == "dark" else "rodape-light.svg", svg)
+    salvar("rodape.svg", svg)
 
 
 if __name__ == "__main__":
-    for tema in TEMAS:
-        fluxo(tema)
-        for args in CARDS:
-            card(args[0], tema, *args[1:])
-        rodape(tema)
     cabecalho()
+    for args in SECOES:
+        secao(*args)
+    for args in CARDS:
+        card(*args)
     seguranca()
+    fluxo()
+    stack()
     pecas()
     selos()
+    rodape()
     print("SVGs gerados em", ASSETS)
