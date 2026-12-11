@@ -96,45 +96,36 @@ Found a security issue? See [SECURITY.md](SECURITY.md).
 <h3><picture><source media="(max-width: 600px)" srcset="assets/m/secoes/jogo.svg"><img src="assets/secoes/jogo.svg" width="100%" alt="Jogue comigo: jogo da velha contra meu bot"></picture></h3>
 
 <!-- VELHA:INICIO -->
-<p align="center"><b>Você joga de <code>X</code>.</b> Clique numa casa livre: o bot responde de <code>O</code> e o tabuleiro atualiza na hora.<br>
-<sub>O bot é minimax: o melhor resultado possível contra ele é empate. As vitórias humanas do placar são da primeira versão, quando ele ainda se distraía.<br>
-<i>You play <code>X</code>. Click a free square; the bot plays perfectly, so a draw is the best you can get.</i></sub></p>
+<p align="center"><b>Você é ❌. Clique numa casa vazia</b> e pronto: o bot responde ⭕ e o tabuleiro atualiza na hora.<br>
+<sub>O bot joga perfeito (minimax): o melhor que dá pra tirar dele é empate. · <i>You're ❌. Click a square; the bot plays perfectly.</i></sub></p>
+
+<table align="center"><tr><td><img src="assets/velha/x.svg" width="72" alt="X"></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=2"><img src="assets/velha/vazio.svg" width="72" alt="casa 2"></a></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=3"><img src="assets/velha/vazio.svg" width="72" alt="casa 3"></a></td></tr><tr><td><img src="assets/velha/x.svg" width="72" alt="X"></td><td><img src="assets/velha/o.svg" width="72" alt="O"></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=6"><img src="assets/velha/vazio.svg" width="72" alt="casa 6"></a></td></tr><tr><td><img src="assets/velha/o.svg" width="72" alt="O"></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=8"><img src="assets/velha/vazio.svg" width="72" alt="casa 8"></a></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=9"><img src="assets/velha/vazio.svg" width="72" alt="casa 9"></a></td></tr></table>
 
 <p align="center">
-<img src="assets/velha/x.svg" width="76" alt="X"> <a href="https://velha-doug.douglas123.workers.dev/jogar?casa=2"><img src="assets/velha/vazio.svg" width="76" alt="casa 2"></a> <a href="https://velha-doug.douglas123.workers.dev/jogar?casa=3"><img src="assets/velha/vazio.svg" width="76" alt="casa 3"></a><br>
-<a href="https://velha-doug.douglas123.workers.dev/jogar?casa=4"><img src="assets/velha/vazio.svg" width="76" alt="casa 4"></a> <img src="assets/velha/o.svg" width="76" alt="O"> <a href="https://velha-doug.douglas123.workers.dev/jogar?casa=6"><img src="assets/velha/vazio.svg" width="76" alt="casa 6"></a><br>
-<a href="https://velha-doug.douglas123.workers.dev/jogar?casa=7"><img src="assets/velha/vazio.svg" width="76" alt="casa 7"></a> <a href="https://velha-doug.douglas123.workers.dev/jogar?casa=8"><img src="assets/velha/vazio.svg" width="76" alt="casa 8"></a> <a href="https://velha-doug.douglas123.workers.dev/jogar?casa=9"><img src="assets/velha/vazio.svg" width="76" alt="casa 9"></a>
+<img src="https://img.shields.io/badge/humanos-2-00c853?style=for-the-badge" alt="humanos">
+<img src="https://img.shields.io/badge/empates-7-30363d?style=for-the-badge" alt="empates">
+<img src="https://img.shields.io/badge/bot-2-22d3ee?style=for-the-badge" alt="bot">
 </p>
 
-<p align="center">
-<img src="https://img.shields.io/badge/humanos-2-00ff41?style=for-the-badge&labelColor=020604" alt="humanos: 2">
-<img src="https://img.shields.io/badge/empates-7-3f6f4a?style=for-the-badge&labelColor=020604" alt="empates: 7">
-<img src="https://img.shields.io/badge/bot-2-22d3ee?style=for-the-badge&labelColor=020604" alt="bot: 2">
-</p>
+<details><summary>Último jogo: o bot venceu 🤖</summary>
 
-<details><summary><code>ultimo_jogo</code> o bot venceu</summary>
-
-<p align="center">
-<img src="assets/velha/x.svg" width="76" alt="X"> <img src="assets/velha/x.svg" width="76" alt="X"> <img src="assets/velha/o.svg" width="76" alt="O"><br>
-<img src="assets/velha/x.svg" width="76" alt="X"> <img src="assets/velha/o.svg" width="76" alt="O"> <img src="assets/velha/x.svg" width="76" alt="X"><br>
-<img src="assets/velha/o.svg" width="76" alt="O"> <img src="assets/velha/vazio.svg" width="76" alt="vazia"> <img src="assets/velha/o.svg" width="76" alt="O">
-</p>
+<table align="center"><tr><td><img src="assets/velha/x.svg" width="72" alt="X"></td><td><img src="assets/velha/x.svg" width="72" alt="X"></td><td><img src="assets/velha/o.svg" width="72" alt="O"></td></tr><tr><td><img src="assets/velha/x.svg" width="72" alt="X"></td><td><img src="assets/velha/o.svg" width="72" alt="O"></td><td><img src="assets/velha/x.svg" width="72" alt="X"></td></tr><tr><td><img src="assets/velha/o.svg" width="72" alt="O"></td><td><img src="assets/velha/vazio.svg" width="72" alt="vazia"></td><td><img src="assets/velha/o.svg" width="72" alt="O"></td></tr></table>
 
 </details>
 
-<details><summary><code>ranking</code> jogar com meu @ · últimas jogadas</summary>
+<details><summary>🏅 Jogar com meu @ (entra no ranking) · últimas jogadas</summary>
 
-Pelo clique a jogada é anônima. Para aparecer no ranking, jogue por uma issue escolhendo a casa: [2](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C2&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.) · [3](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C3&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.) · [4](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C4&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.) · [6](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C6&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.) · [7](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C7&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.) · [8](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C8&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.) · [9](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C9&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.)
+Pelo clique a jogada é anônima. Para aparecer no ranking, jogue por uma issue escolhendo a casa: [2](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C2&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.) · [3](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C3&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.) · [6](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C6&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.) · [8](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C8&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.) · [9](https://github.com/TheDougg/TheDougg/issues/new?title=velha%7C9&body=S%C3%B3%20clicar%20em%20**Create**%20%F0%9F%91%87%20%E2%80%94%20o%20bot%20joga%20em%20uns%2020%20segundos%20e%20atualiza%20o%20README.%0A%0AJust%20hit%20**Create**%20%E2%80%94%20the%20bot%20moves%20in%20~20s%20and%20updates%20the%20README.)
 
 **Top jogadores:** [@SergioS0ares](https://github.com/SergioS0ares) (9) · [@TheDougg](https://github.com/TheDougg) (4)
 
-- <code>11/12 11:22 — alguém X→1 · bot O→5</code>
-- <code>11/12 10:44 — alguém X→1 · bot O→7</code>
-- <code>11/12 10:43 — alguém X→6 · bot O→5</code>
-- <code>11/12 10:43 — alguém X→4 · bot O→9</code>
-- <code>07/12 15:27 — alguém X→2 · bot O→3</code>
+- 11/12 11:58 — alguém ❌ casa 4 · bot ⭕ casa 7
+- 11/12 11:22 — alguém ❌ casa 1 · bot ⭕ casa 5
+- 11/12 10:44 — alguém ❌ casa 1 · bot ⭕ casa 7
+- 11/12 10:43 — alguém ❌ casa 6 · bot ⭕ casa 5
+- 11/12 10:43 — alguém ❌ casa 4 · bot ⭕ casa 9
 
-<sub>51 jogadas no total.</sub>
+<sub>52 jogadas no total.</sub>
 </details>
 <!-- VELHA:FIM -->
 

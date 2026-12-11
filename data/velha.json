@@ -3,10 +3,10 @@
     "X",
     " ",
     " ",
-    " ",
+    "X",
     "O",
     " ",
-    " ",
+    "O",
     " ",
     " "
   ],
@@ -15,17 +15,17 @@
     "bot": 2,
     "empates": 7
   },
-  "jogadas": 51,
+  "jogadas": 52,
   "jogadores": {
     "TheDougg": 4,
     "SergioS0ares": 9
   },
   "historico": [
+    "11/12 11:58 — alguém ❌ casa 4 · bot ⭕ casa 7",
     "11/12 11:22 — alguém ❌ casa 1 · bot ⭕ casa 5",
     "11/12 10:44 — alguém ❌ casa 1 · bot ⭕ casa 7",
     "11/12 10:43 — alguém ❌ casa 6 · bot ⭕ casa 5",
-    "11/12 10:43 — alguém ❌ casa 4 · bot ⭕ casa 9",
-    "07/12 15:27 — alguém ❌ casa 2 · bot ⭕ casa 3"
+    "11/12 10:43 — alguém ❌ casa 4 · bot ⭕ casa 9"
   ],
   "ultimo_jogo": {
     "resultado": "O",
