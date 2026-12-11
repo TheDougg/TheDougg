@@ -184,40 +184,41 @@ def fluxo(tema):
                 f'stroke="{c["suave"]}" stroke-width="1.6"/>'
                 f'<text x="{cx}" y="{cy + 7}" text-anchor="middle" font-size="20" font-weight="700" fill="{c["suave"]}">{simbolo}</text>')
 
+    # O desenho segue o que os repositórios mostram: toda mudança vira branch feat/ ou fix/, PR com título
+    # FEAT/FIX, portões de CI (testes, integração, navegador, migração de banco), revisão e deploy automático.
     seta = f'stroke="{c["suave"]}" stroke-width="1.6" fill="none" marker-end="url(#seta)"'
-    fluxos = ["M58 130 H78", "M200 130 H233", "M355 130 H383", "M410 105 V68 H458", "M410 155 V192 H458",
-              "M600 68 H650 V103", "M600 192 H650 V157", "M675 130 H698", "M820 130 H840"]
-    caminho_a = "M40 130 H410 V68 H650 V130 H858"
-    caminho_b = "M40 130 H410 V192 H650 V130 H858"
+    fluxos = ["M45 130 H59", "M161 130 H175", "M277 130 H291", "M393 130 H407", "M509 130 H523",
+              "M575 130 H609", "M711 130 H725", "M837 130 H851", "M550 155 V205 H343 V162"]
+    caminho_a = "M30 130 H868"
+    caminho_b = "M30 130 H550 V205 H343 V130 H868"  # CI vermelho: volta, corrige e passa de novo
 
     def token(caminho, ativo_em_cima):
-        kp = "0;1;1" if ativo_em_cima else "0;0;1"
         op = "1;0" if ativo_em_cima else "0;1"
-        return (f'<g><animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" '
+        return (f'<g><animate attributeName="opacity" dur="24s" repeatCount="indefinite" calcMode="discrete" '
                 f'keyTimes="0;.5" values="{op}"/>'
                 f'<circle r="13" fill="{c["token"]}" opacity=".25"><animate attributeName="r" values="9;15;9" dur="1.2s" repeatCount="indefinite"/></circle>'
                 f'<circle r="7" fill="{c["token"]}"/>'
-                f'<animateMotion dur="12s" repeatCount="indefinite" path="{caminho}" keyPoints="{kp}" keyTimes="0;.5;1" calcMode="linear"/></g>')
+                f'<animateMotion dur="12s" repeatCount="indefinite" path="{caminho}" calcMode="linear"/></g>')
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" role="img" aria-label="Fluxo BPMN de como eu trabalho">
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 72 900 172" width="900" height="172" role="img" aria-label="Fluxo BPMN de como eu trabalho">
 <defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="{c["suave"]}"/></marker></defs>
 <g font-family="{FONT_SANS}" font-size="13" fill="{c["texto"]}">
-<circle cx="40" cy="130" r="18" fill="{c["card"]}" stroke="{c["suave"]}" stroke-width="1.6"/>
-<text x="40" y="172" text-anchor="middle" font-size="12" fill="{c["suave"]}">problema real</text>
-{tarefa(80, 100, 120, 60, ["Entender", "o processo"])}
-{tarefa(235, 100, 120, 60, ["Desenhar", "a solução"])}
-<text x="295" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="{c["acento"]}" letter-spacing=".6">BPMN · DMN</text>
-{gateway(410, 130, "×")}
-<text x="444" y="127" font-size="12" fill="{c["suave"]}">dá pra</text>
-<text x="444" y="142" font-size="12" fill="{c["suave"]}">automatizar?</text>
-<text x="420" y="60" font-size="11" fill="{c["acento"]}">sim</text>
-<text x="420" y="210" font-size="11" fill="{c["acento"]}">não</text>
-{tarefa(460, 40, 140, 56, ["Automatizar", "com Camunda"])}
-{tarefa(460, 164, 140, 56, ["Construir produto", "React + Node"])}
-{gateway(650, 130, "×")}
-{tarefa(700, 100, 120, 60, ["Entregar", "e medir"])}
-<circle cx="858" cy="130" r="18" fill="{c["card"]}" stroke="{c["texto"]}" stroke-width="4"/>
-<text x="858" y="172" text-anchor="middle" font-size="12" fill="{c["suave"]}">usuário feliz</text>
+<circle cx="30" cy="130" r="15" fill="{c["card"]}" stroke="{c["suave"]}" stroke-width="1.6"/>
+<text x="30" y="168" text-anchor="middle" font-size="12" fill="{c["suave"]}">demanda</text>
+{tarefa(61, 100, 100, 60, ["Entender", "o processo"])}
+<text x="111" y="178" text-anchor="middle" font-size="11" font-weight="600" fill="{c["acento"]}" letter-spacing=".6">BPMN · DMN</text>
+{tarefa(177, 100, 100, 60, ["Branch curta", "feat/ · fix/"])}
+{tarefa(293, 100, 100, 60, ["Código", "+ testes"])}
+{tarefa(409, 100, 100, 60, ["Abrir PR", "FEAT · FIX"])}
+{gateway(550, 130, "×")}
+<text x="550" y="92" text-anchor="middle" font-size="12" fill="{c["suave"]}">CI verde?</text>
+<text x="581" y="122" font-size="11" fill="{c["acento"]}">sim</text>
+<text x="558" y="178" font-size="11" fill="{c["acento"]}">não</text>
+<text x="446" y="226" text-anchor="middle" font-size="11" font-weight="600" fill="{c["acento"]}" letter-spacing=".4">testes · integração · navegador · migração de banco</text>
+{tarefa(611, 100, 100, 60, ["Revisão", "de código"])}
+{tarefa(727, 100, 110, 60, ["Merge e deploy", "automático"])}
+<circle cx="868" cy="130" r="15" fill="{c["card"]}" stroke="{c["texto"]}" stroke-width="4"/>
+<text x="868" y="168" text-anchor="middle" font-size="12" fill="{c["suave"]}">produção</text>
 {"".join(f'<path d="{d}" {seta}/>' for d in fluxos)}
 {token(caminho_a, True)}{token(caminho_b, False)}
 </g></svg>'''

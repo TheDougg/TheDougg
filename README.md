@@ -90,10 +90,11 @@ Found a security issue? See [SECURITY.md](SECURITY.md).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/fluxo-dark.svg">
-  <img src="assets/fluxo-light.svg" width="100%" alt="Fluxo: problema real → entender o processo → desenhar a solução → dá pra automatizar? sim: Camunda / não: produto em React + Node → entregar e medir → usuário feliz">
+  <img src="assets/fluxo-light.svg" width="100%" alt="Fluxo: demanda → entender o processo (BPMN e DMN) → branch curta feat/ ou fix/ → código e testes → abrir PR → CI verde? não: volta e corrige / sim: revisão de código → merge e deploy automático → produção. O CI roda testes, integração, navegador e migração de banco.">
 </picture>
 
-<p align="center"><sub>O pontinho é um token percorrendo o processo, igual no Camunda Cockpit.</sub></p>
+<p align="center"><sub>Tirado do meu histórico no GitHub, não de um manual: 150 PRs abertas e mais de 120 revisões de código até dez/2026.<br>
+O pontinho é um token percorrendo o processo, igual no Camunda Cockpit.</sub></p>
 
 ## 🎮 Jogue comigo: jogo da velha contra meu bot
 
