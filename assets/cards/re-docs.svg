@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 170" width="300" height="170" role="img" aria-label="re-docs">
-<defs><filter id="fino" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="grade" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#00ff41" stroke-opacity=".06"/></pattern><clipPath id="recorte"><path d="M13.0 1.0 H299.0 V157.0 L287.0 169.0 H1.0 V13.0 Z"/></clipPath></defs>
+<defs><style>@keyframes flut{50%{transform:translateY(-6px)}}@keyframes pisca{50%{fill-opacity:0}}@keyframes pulso{50%{opacity:.3}}@keyframes corre{to{stroke-dashoffset:-40}}.flut{animation:flut 4.5s ease-in-out infinite}.cur{animation:pisca 1s steps(1) infinite}.pulso{animation:pulso 2.2s ease-in-out infinite}.corre{animation:corre 2s linear infinite}@media (prefers-reduced-motion: reduce){.mov{display:none}.flut,.cur,.pulso,.corre{animation:none}}</style><filter id="fino" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><pattern id="grade" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#00ff41" stroke-opacity=".06"/></pattern><clipPath id="recorte"><path d="M13.0 1.0 H299.0 V157.0 L287.0 169.0 H1.0 V13.0 Z"/></clipPath></defs>
 <g clip-path="url(#recorte)"><rect width="300" height="170" fill="#020604"/><rect width="300" height="170" fill="url(#grade)"/></g>
 <path d="M13.0 1.0 H299.0 V157.0 L287.0 169.0 H1.0 V13.0 Z" fill="none" stroke="#00ff41" stroke-opacity=".35"/><path d="M1 26 V13 L13 1 H26 M299 144 V157 L287 169 H274" fill="none" stroke="#00ff41" stroke-width="2"/>
 <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
@@ -9,7 +9,7 @@
 <text x="282" y="26" text-anchor="end" font-size="10" fill="#3f6f4a" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace">OSS-03</text>
 <text x="20" y="90" font-size="12.5" fill="#a9d9b4">Documentação do processo com busca e</text><text x="20" y="107" font-size="12.5" fill="#a9d9b4">exportação em HTML, Markdown, PNG e</text><text x="20" y="124" font-size="12.5" fill="#a9d9b4">SVG.</text>
 <path d="M20 136 H280" stroke="#00ff41" stroke-opacity=".18"/>
-<circle cx="24" cy="151" r="3.5" fill="#00ff41"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>
+<circle class="pulso" cx="24" cy="151" r="3.5" fill="#00ff41"/>
 <text x="34" y="155" font-size="10.5" font-weight="700" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#00ff41" letter-spacing=".8">OPEN SOURCE</text>
 <text x="280" y="155" text-anchor="end" font-size="11" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace" fill="#6fbf7f">github ↗</text>
 </g></svg>

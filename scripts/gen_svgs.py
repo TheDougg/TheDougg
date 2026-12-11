@@ -32,8 +32,14 @@ GRADE = (f'<pattern id="grade" width="24" height="24" patternUnits="userSpaceOnU
          f'<path d="M24 0H0V24" fill="none" stroke="{VERDE}" stroke-opacity=".06"/></pattern>')
 VARRE = (f'<linearGradient id="varre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{VERDE}" stop-opacity="0"/>'
          f'<stop offset="1" stop-color="{VERDE}" stop-opacity=".12"/></linearGradient>')
-# Quem pede menos movimento no sistema não vê as camadas decorativas (chuva, varredura, pulso, token).
-CALMO = "<style>@media (prefers-reduced-motion: reduce){.mov{display:none}}</style>"
+# Quem pede menos movimento no sistema não vê as camadas decorativas (.mov: chuva, varredura, glitch,
+# token) e o que precisa continuar na tela fica parado (cursor, logos, trilho, pontos de estado).
+# Esses laços são CSS, e não SMIL, justamente porque só o CSS obedece à media query.
+CALMO = ("<style>@keyframes flut{50%{transform:translateY(-6px)}}@keyframes pisca{50%{fill-opacity:0}}"
+         "@keyframes pulso{50%{opacity:.3}}@keyframes corre{to{stroke-dashoffset:-40}}"
+         ".flut{animation:flut 4.5s ease-in-out infinite}.cur{animation:pisca 1s steps(1) infinite}"
+         ".pulso{animation:pulso 2.2s ease-in-out infinite}.corre{animation:corre 2s linear infinite}"
+         "@media (prefers-reduced-motion: reduce){.mov{display:none}.flut,.cur,.pulso,.corre{animation:none}}</style>")
 
 
 def salvar(nome, conteudo):
@@ -81,8 +87,7 @@ def varredura(w, h, dur=6):
 
 
 def cursor():
-    return ('<tspan><animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" '
-            'repeatCount="indefinite"/> █</tspan>')
+    return '<tspan class="cur"> █</tspan>'
 
 
 def chuva(largura, altura, semente, passo=18, opacidade=1.0):
@@ -140,9 +145,7 @@ def azulejo(nome_logo, x, y, tam, i, rotulo=None):
     c = round(tam / 7)
     texto = (f'<text x="{x + tam / 2}" y="{y + tam + 18}" text-anchor="middle" font-size="11" font-family="{FONT_MONO}" '
              f'fill="{SUAVE}">{rotulo}</text>') if rotulo else ""
-    return (f'<g><animateTransform attributeName="transform" type="translate" values="0 0;0 -6;0 0" '
-            f'dur="4.5s" begin="-{i * 1.5}s" repeatCount="indefinite" calcMode="spline" '
-            f'keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>'
+    return (f'<g class="flut" style="animation-delay:-{i * 1.5}s">'
             f'<path d="M{x + c} {y} H{x + tam} V{y + tam - c} L{x + tam - c} {y + tam} H{x} V{y + c} Z" fill="{PAINEL}" stroke="{VERDE}" stroke-opacity=".55"/>'
             f'{logo(nome_logo, x + 9, y + 9, tam - 18)}{texto}</g>')
 
@@ -192,8 +195,7 @@ def cabecalho(estreito=False):
 {entra(.3, f'{glitch(nome)}<g fill="{VERDE}" filter="url(#brilho)">{nome.format(extra="")}</g>')}
 {entra(.55, f'<text x="48" y="162" font-size="16" fill="#b7f5c4" font-family="{FONT_MONO}">Crio produtos com IA, protejo dados e automatizo processos.</text>')}
 {stats}
-<path d="{trilho}" fill="none" stroke="{VERDE}" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 6">
-<animate attributeName="stroke-dashoffset" from="0" to="-40" dur="2s" repeatCount="indefinite"/></path>
+<path d="{trilho}" fill="none" stroke="{VERDE}" stroke-opacity=".5" stroke-width="1.5" stroke-dasharray="4 6" class="corre"/>
 <circle class="mov" r="4" fill="{VERDE}" filter="url(#brilho)"><animateMotion dur="7s" repeatCount="indefinite" path="{trilho}"/></circle>
 {tiles}'''
 
@@ -426,7 +428,7 @@ def card(nome, codigo, titulo, tag, descricao, estado, rodape):
     desc = "".join(f'<text x="20" y="{90 + i * 17}" font-size="12.5" fill="#a9d9b4">{escape(l)}</text>'
                    for i, l in enumerate(linhas[:3]))
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{escape(titulo)}">
-<defs>{BRILHO_FINO}{GRADE}{recorte(W, H, C)}</defs>
+<defs>{CALMO}{BRILHO_FINO}{GRADE}{recorte(W, H, C)}</defs>
 {fundo(W, H)}
 {moldura(W, H, C, 14)}
 <g font-family="{FONT_SANS}">
@@ -436,7 +438,7 @@ def card(nome, codigo, titulo, tag, descricao, estado, rodape):
 <text x="282" y="26" text-anchor="end" font-size="10" fill="{APAGADO}" font-family="{FONT_MONO}">{codigo}</text>
 {desc}
 <path d="M20 136 H280" stroke="{VERDE}" stroke-opacity=".18"/>
-<circle cx="24" cy="151" r="3.5" fill="{VERDE}"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>
+<circle class="pulso" cx="24" cy="151" r="3.5" fill="{VERDE}"/>
 <text x="34" y="155" font-size="10.5" font-weight="700" font-family="{FONT_MONO}" fill="{VERDE}" letter-spacing=".8">{estado}</text>
 <text x="280" y="155" text-anchor="end" font-size="11" font-family="{FONT_MONO}" fill="{SUAVE}">{escape(rodape)} ↗</text>
 </g></svg>'''
@@ -509,7 +511,7 @@ def stack(estreito=False):
         y += 44 if estreito else 38
     H = y + (4 if estreito else 8)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Stack">
-<defs>{GRADE}{recorte(W, H, C)}</defs>
+<defs>{CALMO}{GRADE}{recorte(W, H, C)}</defs>
 {fundo(W, H)}
 {moldura(W, H, C, 24)}
 <g font-family="{FONT_MONO}">
@@ -525,7 +527,7 @@ def stack(estreito=False):
 
 def pecas():
     def peca(miolo):
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80"><defs>{BRILHO_FINO}</defs>'
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80"><defs>{CALMO}{BRILHO_FINO}</defs>'
                 f'<path d="M12 3 H77 V68 L68 77 H3 V12 Z" fill="{PRETO}" stroke="{VERDE}" stroke-opacity=".4" stroke-width="1.5"/>'
                 f'<path d="M3 26 V12 L12 3 H26 M77 54 V68 L68 77 H54" fill="none" stroke="{VERDE}" stroke-width="2"/>'
                 f'{miolo}</svg>')
@@ -534,8 +536,7 @@ def pecas():
     salvar("velha/o.svg", peca(f'<circle cx="40" cy="40" r="15" fill="none" stroke="{CIANO}" stroke-width="7" filter="url(#fino)"/>'))
     salvar("velha/vazio.svg", peca(
         f'<circle cx="40" cy="40" r="15" fill="none" stroke="{VERDE}" stroke-opacity=".25" stroke-dasharray="3 5"/>'
-        f'<path d="M40 33 V47 M33 40 H47" stroke="{VERDE}" stroke-width="2.5" stroke-linecap="round">'
-        f'<animate attributeName="stroke-opacity" values=".35;1;.35" dur="2.4s" repeatCount="indefinite"/></path>'))
+        f'<path class="pulso" d="M40 33 V47 M33 40 H47" stroke="{VERDE}" stroke-width="2.5" stroke-linecap="round"/>'))
 
 
 # ---------------------------------------------------------------- selos de contato
@@ -572,7 +573,7 @@ def rodape(estreito=False):
     W, H, C = (420 if estreito else 900), 54, 12
     frase = "conexão encerrada" if estreito else "conexão encerrada · thanks for stopping by"
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="Fim da transmissão">
-<defs>{GRADE}{recorte(W, H, C)}</defs>
+<defs>{CALMO}{GRADE}{recorte(W, H, C)}</defs>
 {fundo(W, H)}
 {moldura(W, H, C, 14)}
 <text x="{W / 2}" y="32" text-anchor="middle" font-family="{FONT_MONO}" font-size="13" fill="{SUAVE}"><tspan fill="{VERDE}" font-weight="700">[ EOF ]</tspan> {frase}{cursor()}</text>
