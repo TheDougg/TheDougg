@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/cabecalho.svg" width="100%" alt="Douglas Henrique · dev full stack e segurança de dados. Crio produtos com IA, protejo dados e automatizo processos.">
+<picture><source media="(max-width: 600px)" srcset="assets/m/cabecalho.svg"><img src="assets/cabecalho.svg" width="100%" alt="Douglas Henrique · dev full stack e segurança de dados. Crio produtos com IA, protejo dados e automatizo processos."></picture>
 
 <p>
   <a href="https://www.linkedin.com/in/douglas-henrique-04671a215/"><img src="assets/selos/linkedin.svg" height="28" alt="LinkedIn"></a>
@@ -11,9 +11,9 @@
 
 </div>
 
-<img src="assets/secoes/quem.svg" width="100%" alt="Quem está aí?">
+<h3><picture><source media="(max-width: 600px)" srcset="assets/m/secoes/quem.svg"><img src="assets/secoes/quem.svg" width="100%" alt="Quem está aí?"></picture></h3>
 
-<details>
+<details open>
 <summary><code>./recrutador</code> <b>Sou recrutador(a)</b>: o resumo em 20 segundos</summary>
 <br>
 
@@ -63,7 +63,7 @@ Found a security issue? See [SECURITY.md](SECURITY.md).
 
 <br>
 
-<img src="assets/secoes/produtos.svg" width="100%" alt="Produtos que construí">
+<h3><picture><source media="(max-width: 600px)" srcset="assets/m/secoes/produtos.svg"><img src="assets/secoes/produtos.svg" width="100%" alt="Produtos que construí"></picture></h3>
 
 <p align="center">
   <a href="https://simulaiacademy.com"><img src="assets/cards/simulai.svg" width="270" alt="SimulAI Academy: edtech com IA. Seu PDF vira simulado, mapa mental e redação corrigida no padrão ENEM."></a>
@@ -71,14 +71,14 @@ Found a security issue? See [SECURITY.md](SECURITY.md).
   <a href="https://dividiu.app"><img src="assets/cards/dividiu.svg" width="270" alt="Dividiu: rateio automático da conta, comprovante e cobrança no Pix."></a>
 </p>
 
-<img src="assets/secoes/seguranca.svg" width="100%" alt="Segurança de dados">
+<h3><picture><source media="(max-width: 600px)" srcset="assets/m/secoes/seguranca.svg"><img src="assets/secoes/seguranca.svg" width="100%" alt="Segurança de dados"></picture></h3>
 
-<img src="assets/seguranca.svg" width="100%" alt="Sete controles em produção: senhas com Argon2/bcrypt, login com 2FA + JWT, monitoramento de vazamentos, cofre de senhas, varredura de arquivos, helmet/rate limit/Zod/DOMPurify, LGPD.">
+<picture><source media="(max-width: 600px)" srcset="assets/m/seguranca.svg"><img src="assets/seguranca.svg" width="100%" alt="Sete controles em produção: senhas com Argon2/bcrypt, login com 2FA + JWT, monitoramento de vazamentos, cofre de senhas, varredura de arquivos, helmet/rate limit/Zod/DOMPurify, LGPD."></picture>
 
 <p align="center"><sub>O que está de pé nos meus produtos hoje, puxado direto do código. Achou uma falha? <a href="SECURITY.md">Veja como reportar</a>.<br>
 <i>What actually runs in my products today. Found a flaw? <a href="SECURITY.md">Report it privately</a>.</i></sub></p>
 
-<img src="assets/secoes/open-source.svg" width="100%" alt="Open source: plugins para o Camunda Modeler">
+<h3><picture><source media="(max-width: 600px)" srcset="assets/m/secoes/open-source.svg"><img src="assets/secoes/open-source.svg" width="100%" alt="Open source: plugins para o Camunda Modeler"></picture></h3>
 
 <p align="center">
   <a href="https://github.com/TheDougg/camunda-modeler-re-xlsx"><img src="assets/cards/re-xlsx.svg" width="270" alt="re-xlsx: Excel para tabelas de decisão DMN e de volta, com tipos FEEL e hit policy configurável."></a>
@@ -86,14 +86,14 @@ Found a security issue? See [SECURITY.md](SECURITY.md).
   <a href="https://github.com/TheDougg/camunda-modeler-re-docs"><img src="assets/cards/re-docs.svg" width="270" alt="re-docs: documentação do processo com busca e exportação em HTML, Markdown, PNG e SVG."></a>
 </p>
 
-<img src="assets/secoes/fluxo.svg" width="100%" alt="Como eu trabalho, em BPMN">
+<h3><picture><source media="(max-width: 600px)" srcset="assets/m/secoes/fluxo.svg"><img src="assets/secoes/fluxo.svg" width="100%" alt="Como eu trabalho, em BPMN"></picture></h3>
 
-<img src="assets/fluxo.svg" width="100%" alt="Fluxo: demanda → entender o processo (BPMN e DMN) → branch feat/ ou fix/ → código e testes → pull request → CI verde? não: volta e corrige / sim: revisão de código → merge e deploy automático → produção. O CI roda testes, integração, navegador e migração de banco. 150 PRs abertas e mais de 120 revisões de código até dez/2026.">
+<picture><source media="(max-width: 600px)" srcset="assets/m/fluxo.svg"><img src="assets/fluxo.svg" width="100%" alt="Fluxo: demanda → entender o processo (BPMN e DMN) → branch feat/ ou fix/ → código e testes → pull request → CI verde? não: volta e corrige / sim: revisão de código → merge e deploy automático → produção. O CI roda testes, integração, navegador e migração de banco. Mais de 150 PRs abertas e mais de 120 revisões de código."></picture>
 
 <p align="center"><sub>O ponto é um token percorrendo o processo, igual no Camunda Cockpit. Uma volta passa direto; a outra pega o CI vermelho e volta para corrigir.</sub></p>
 
 <a name="-jogue-comigo-jogo-da-velha-contra-meu-bot"></a>
-<img src="assets/secoes/jogo.svg" width="100%" alt="Jogue comigo: jogo da velha contra meu bot">
+<h3><picture><source media="(max-width: 600px)" srcset="assets/m/secoes/jogo.svg"><img src="assets/secoes/jogo.svg" width="100%" alt="Jogue comigo: jogo da velha contra meu bot"></picture></h3>
 
 <!-- VELHA:INICIO -->
 <p align="center"><b>Você joga de <code>X</code>.</b> Clique numa casa livre: o bot responde de <code>O</code> e o tabuleiro atualiza na hora.<br>
@@ -138,11 +138,11 @@ Pelo clique a jogada é anônima. Para aparecer no ranking, jogue por uma issue 
 </details>
 <!-- VELHA:FIM -->
 
-<img src="assets/secoes/stack.svg" width="100%" alt="Stack">
+<h3><picture><source media="(max-width: 600px)" srcset="assets/m/secoes/stack.svg"><img src="assets/secoes/stack.svg" width="100%" alt="Stack"></picture></h3>
 
-<img src="assets/stack.svg" width="100%" alt="Front: TypeScript, JavaScript, React, Vite, Tailwind, HTML, CSS. Back: Node.js, Express, Fastify, Prisma, Zod, Python, Java, MySQL. Infra: Git, GitHub Actions, Docker, Vitest, Camunda, Postman. No dia a dia: TypeScript, React, Node.js, Prisma e Camunda.">
+<picture><source media="(max-width: 600px)" srcset="assets/m/stack.svg"><img src="assets/stack.svg" width="100%" alt="Front: TypeScript, JavaScript, React, Vite, Tailwind, HTML, CSS. Back: Node.js, Express, Fastify, Prisma, Zod, Python, Java, MySQL. Infra: Git, GitHub Actions, Docker, Vitest, Camunda, Postman. No dia a dia: TypeScript, React, Node.js, Prisma e Camunda."></picture>
 
-<img src="assets/secoes/atividade.svg" width="100%" alt="Atividade">
+<h3><picture><source media="(max-width: 600px)" srcset="assets/m/secoes/atividade.svg"><img src="assets/secoes/atividade.svg" width="100%" alt="Atividade"></picture></h3>
 
 <p align="center">
   <a href="https://github.com/TheDougg?tab=overview"><img width="495" src="https://raw.githubusercontent.com/TheDougg/TheDougg/output/atividade.svg" alt="Total de contribuições, sequência atual e maior sequência, com data e hora da atualização em Brasília"></a>
@@ -152,4 +152,4 @@ Pelo clique a jogada é anônima. Para aparecer no ranking, jogue por uma issue 
 
 <p align="center"><sub>Cada quadrado é um dia dos últimos 12 meses. Atualiza sozinho de hora em hora: <a href="https://github.com/TheDougg/TheDougg/actions/workflows/snake.yml">ver última execução</a>.</sub></p>
 
-<img src="assets/rodape.svg" width="100%" alt="">
+<picture><source media="(max-width: 600px)" srcset="assets/m/rodape.svg"><img src="assets/rodape.svg" width="100%" alt=""></picture>
