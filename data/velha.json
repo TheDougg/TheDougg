@@ -1,44 +1,44 @@
 {
   "tabuleiro": [
     " ",
-    "X",
-    "O",
-    "X",
-    "O",
-    "X",
     " ",
     " ",
-    "O"
+    " ",
+    " ",
+    " ",
+    " ",
+    " ",
+    " "
   ],
   "placar": {
     "humanos": 2,
-    "bot": 1,
+    "bot": 2,
     "empates": 7
   },
-  "jogadas": 49,
+  "jogadas": 50,
   "jogadores": {
     "TheDougg": 4,
     "SergioS0ares": 9
   },
   "historico": [
+    "11/12 10:44 — alguém ❌ casa 1 · bot ⭕ casa 7",
     "11/12 10:43 — alguém ❌ casa 6 · bot ⭕ casa 5",
     "11/12 10:43 — alguém ❌ casa 4 · bot ⭕ casa 9",
     "07/12 15:27 — alguém ❌ casa 2 · bot ⭕ casa 3",
-    "12/11 16:59 — alguém ❌ casa 1",
-    "12/11 16:59 — alguém ❌ casa 2 · bot ⭕ casa 8"
+    "12/11 16:59 — alguém ❌ casa 1"
   ],
   "ultimo_jogo": {
-    "resultado": "empate",
+    "resultado": "O",
     "jogador": "alguém",
     "tabuleiro": [
       "X",
       "X",
       "O",
-      "O",
-      "X",
-      "X",
       "X",
       "O",
+      "X",
+      "O",
+      " ",
       "O"
     ]
   }
