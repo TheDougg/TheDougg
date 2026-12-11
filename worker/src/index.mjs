@@ -152,6 +152,7 @@ async function visitas(env) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${largura}" height="28" role="img" aria-label="visitas: ${n}">
 <rect width="${largura}" height="28" rx="4" fill="#0d1117"/><rect x="${largura - 18 - n.length * 10}" width="${18 + n.length * 10}" height="28" rx="4" fill="#00c853"/>
 <rect x="${largura - 18 - n.length * 10}" width="6" height="28" fill="#00c853"/>
+<rect x=".5" y=".5" width="${largura - 1}" height="27" rx="4" fill="none" stroke="#00ff41" stroke-opacity=".35"/>
 <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">
 <text x="12" y="18" fill="#00ff41">VISITAS</text><text x="${largura - 9 - n.length * 5}" y="18" fill="#02130a" text-anchor="middle">${n}</text></g></svg>`;
   return new Response(svg, {
