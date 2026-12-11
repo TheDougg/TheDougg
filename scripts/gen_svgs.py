@@ -143,7 +143,7 @@ def seguranca():
     t_fim = .6 + len(itens) * .55
     status = (f'<g><animate attributeName="opacity" values="0;1;1" keyTimes="0;{t_fim / T:.3f};1" dur="{T}s" '
               f'repeatCount="indefinite" calcMode="discrete"/>'
-              f'<text x="{x0}" y="{y0 + len(itens) * lh + 14}" fill="{VERDE}" font-weight="700" filter="url(#brilho)">&gt; status: PROTEGIDO'
+              f'<text x="{x0}" y="{y0 + len(itens) * lh + 14}" fill="{VERDE}" font-weight="700" filter="url(#brilho)">&gt; {len(itens)} controles em produção · achou falha? SECURITY.md'
               f'<tspan><animate attributeName="fill-opacity" values="1;1;0;0" keyTimes="0;.5;.5;1" dur="1s" repeatCount="indefinite"/> █</tspan></text></g>')
 
     escudo = "M150 40 L222 66 V122 C222 166 192 196 150 214 C108 196 78 166 78 122 V66 Z"
@@ -245,14 +245,26 @@ def logo(nome, x, y, tam):
     return f'<svg x="{x}" y="{y}" width="{tam}" height="{tam}" viewBox="{viewbox}">{miolo}</svg>'
 
 
+GLIFOS = {
+    "re-xlsx": "M31 33h20v16h-20z M31 38.4h20 M31 43.7h20 M38 33v16",  # planilha
+    "re-lint": "M31 42l7 7 13-15",  # visto
+    "re-docs": "M32 34h18 M32 41h18 M32 48h11",  # linhas de texto
+}
+
+
 def icone(nome, titulo):
     if (ASSETS / "logos" / f"{nome}.svg").exists():
         return logo(nome, 22, 22, 38)
+    if nome in GLIFOS:
+        # traço escuro: branco some em cima do verde neon
+        return (f'<rect x="22" y="22" width="38" height="38" rx="10" fill="url(#ic)"/>'
+                f'<path d="{GLIFOS[nome]}" fill="none" stroke="{PRETO}" stroke-width="2.6" '
+                f'stroke-linecap="round" stroke-linejoin="round"/>')
     return (f'<rect x="22" y="22" width="38" height="38" rx="10" fill="url(#ic)"/>'
             f'<text x="41" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#fff">{escape(titulo[0])}</text>')
 
 
-def card(nome, tema, titulo, tag, descricao, rodape, cores):
+def card(nome, tema, titulo, tag, descricao, rodape, cores, tag_claro):
     c = TEMAS[tema]
     linhas = quebrar(descricao, 36)
     desc = "".join(f'<text x="22" y="{92 + i * 18}" font-size="13" fill="{c["suave"]}">{escape(l)}</text>'
@@ -264,7 +276,7 @@ def card(nome, tema, titulo, tag, descricao, rodape, cores):
 <g font-family="{FONT_SANS}">
 {icone(nome, titulo)}
 <text x="72" y="40" font-size="17" font-weight="700" fill="{c["texto"]}">{escape(titulo)}</text>
-<text x="72" y="58" font-size="11" font-weight="600" fill="{cores[0] if tema == "light" else cores[1]}" letter-spacing=".6">{escape(tag.upper())}</text>
+<text x="72" y="58" font-size="11" font-weight="600" fill="{tag_claro if tema == "light" else cores[1]}" letter-spacing=".6">{escape(tag.upper())}</text>
 {desc}
 <text x="22" y="152" font-size="12" font-weight="600" fill="{c["texto"]}">{escape(rodape)} ↗</text>
 <circle cx="276" cy="148" r="4" fill="#3fb950"><animate attributeName="opacity" values="1;.25;1" dur="2s" repeatCount="indefinite"/></circle>
@@ -275,49 +287,87 @@ def card(nome, tema, titulo, tag, descricao, rodape, cores):
 CARDS = [
     ("simulai", "SimulAI Academy", "Edtech · IA",
      "Estude com IA, não contra ela. Seu PDF vira simulado, mapa mental e redação corrigida no padrão ENEM.",
-     "simulaiacademy.com", ["#8b5cf6", "#ec4899"]),
+     "simulaiacademy.com", ["#8b5cf6", "#ec4899"], "#6d28d9"),
     ("datalock", "DataLock", "Cibersegurança · LGPD",
      "Proteção avançada de dados e adequação à LGPD para empresas.",
-     "datalock.com.br", ["#0ea5e9", "#22c55e"]),
+     "datalock.com.br", ["#0ea5e9", "#22c55e"], "#0369a1"),
     ("dividiu", "Dividiu", "App · Pix",
      "Juntou a galera, dividiu a conta. Rateio automático, comprovante e cobrança no Pix.",
-     "dividiu.app", ["#f59e0b", "#ef4444"]),
+     "dividiu.app", ["#f59e0b", "#ef4444"], "#b45309"),
     ("re-xlsx", "re-xlsx", "Plugin Camunda Modeler",
      "Excel ⇄ tabelas de decisão DMN, com tipos FEEL e hit policy configurável.",
-     "github.com/TheDougg", ["#00ff41", "#22d3ee"]),
+     "github.com/TheDougg", ["#00ff41", "#22d3ee"], "#15803d"),
     ("re-lint", "re-lint", "Plugin Camunda Modeler",
      "Valida convenções do BPMN e marca os problemas direto no diagrama.",
-     "github.com/TheDougg", ["#00ff41", "#22d3ee"]),
+     "github.com/TheDougg", ["#00ff41", "#22d3ee"], "#15803d"),
     ("re-docs", "re-docs", "Plugin Camunda Modeler",
      "Documentação do processo com busca e exportação em HTML, Markdown, PNG e SVG.",
-     "github.com/TheDougg", ["#00ff41", "#22d3ee"]),
+     "github.com/TheDougg", ["#00ff41", "#22d3ee"], "#15803d"),
 ]
 
 
 # ---------------------------------------------------------------- jogo da velha
 
+PECAS = {
+    "dark": dict(fundo="#161b22", borda="#30363d", x=("#00ff41", "#16a34a"), o=CIANO, pisca="#00ff41"),
+    "light": dict(fundo="#f6f8fa", borda="#d0d7de", x=("#16a34a", "#15803d"), o="#0891b2", pisca="#16a34a"),
+}
+
+
 def pecas():
-    base = '<rect x="3" y="3" width="74" height="74" rx="14" fill="#161b22" stroke="#30363d" stroke-width="2"/>'
-    defs = (f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00ff41"/>'
-            f'<stop offset="1" stop-color="#16a34a"/></linearGradient></defs>')
     abre = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">'
-    salvar("velha/x.svg", f'{abre}{defs}{base}<path d="M26 26 L54 54 M54 26 L26 54" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/></svg>')
-    salvar("velha/o.svg", f'{abre}{base}<circle cx="40" cy="40" r="15" fill="none" stroke="{CIANO}" stroke-width="8"/></svg>')
-    salvar("velha/vazio.svg", f'{abre}{base}<path d="M40 33 V47 M33 40 H47" stroke="#30363d" stroke-width="3" stroke-linecap="round">'
-                              f'<animate attributeName="stroke" values="#30363d;#00ff41;#30363d" dur="2.4s" repeatCount="indefinite"/></path></svg>')
+    for tema, c in PECAS.items():
+        sufixo = "" if tema == "dark" else "-light"
+        base = f'<rect x="3" y="3" width="74" height="74" rx="14" fill="{c["fundo"]}" stroke="{c["borda"]}" stroke-width="2"/>'
+        defs = (f'<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c["x"][0]}"/>'
+                f'<stop offset="1" stop-color="{c["x"][1]}"/></linearGradient></defs>')
+        salvar(f"velha/x{sufixo}.svg", f'{abre}{defs}{base}<path d="M26 26 L54 54 M54 26 L26 54" stroke="url(#g)" stroke-width="8" stroke-linecap="round"/></svg>')
+        salvar(f"velha/o{sufixo}.svg", f'{abre}{base}<circle cx="40" cy="40" r="15" fill="none" stroke="{c["o"]}" stroke-width="8"/></svg>')
+        salvar(f"velha/vazio{sufixo}.svg",
+               f'{abre}{base}<path d="M40 33 V47 M33 40 H47" stroke="{c["borda"]}" stroke-width="3" stroke-linecap="round">'
+               f'<animate attributeName="stroke" values="{c["borda"]};{c["pisca"]};{c["borda"]}" dur="2.4s" repeatCount="indefinite"/></path></svg>')
+
+
+# ---------------------------------------------------------------- selos de contato
+
+SELOS = {
+    # mesmo desenho do contador de visitas (worker/src/index.mjs): pílula escura, 28 px de altura
+    "linkedin": ("LinkedIn", f'<path fill="{VERDE}" fill-rule="evenodd" d="M4.5 2h15A2.5 2.5 0 0 1 22 4.5v15a2.5 2.5 0 0 1-2.5 2.5h-15'
+                             f'A2.5 2.5 0 0 1 2 19.5v-15A2.5 2.5 0 0 1 4.5 2z M6.2 9.6v8.2h2.6V9.6z M7.5 5.6a1.55 1.55 0 1 0 0 3.1'
+                             f' 1.55 1.55 0 0 0 0-3.1z M10.6 9.6v8.2h2.6v-4.3c0-1.1.6-1.8 1.5-1.8s1.3.6 1.3 1.7v4.4h2.6v-4.9'
+                             f'c0-2.2-1.1-3.5-3-3.5-1.1 0-1.9.5-2.4 1.2V9.6z"/>'),
+    "instagram": ("@the.dougz", f'<g fill="none" stroke="{VERDE}" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/>'
+                                f'<circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="{VERDE}"/>'),
+    "email": ("E-mail", f'<g fill="none" stroke="{VERDE}" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/>'
+                        f'<path d="M4 7l8 6 8-6"/></g>'),
+}
+
+
+def selos():
+    for nome, (rotulo, glifo) in SELOS.items():
+        texto = rotulo.upper()
+        largura_texto = round(len(texto) * 9.2)
+        largura = 10 + 14 + 8 + largura_texto + 12
+        salvar(f"selos/{nome}.svg",
+               f'<svg xmlns="http://www.w3.org/2000/svg" width="{largura}" height="28" viewBox="0 0 {largura} 28" role="img" aria-label="{escape(rotulo)}">'
+               f'<rect x=".5" y=".5" width="{largura - 1}" height="27" rx="4" fill="#0d1117" stroke="{VERDE}" stroke-opacity=".35"/>'
+               f'<svg x="10" y="7" width="14" height="14" viewBox="0 0 24 24">{glifo}</svg>'
+               f'<text x="32" y="18" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" font-weight="700" '
+               f'fill="{VERDE_CLARO}" textLength="{largura_texto}" lengthAdjust="spacing">{escape(texto)}</text></svg>')
 
 
 # ---------------------------------------------------------------- rodapé
 
-def rodape():
+def rodape(tema):
     a = "M0 40 C150 10 300 70 450 40 C600 10 750 70 900 40 V90 H0 Z"
     b = "M0 40 C150 70 300 10 450 40 C600 70 750 10 900 40 V90 H0 Z"
+    borda, meio = ("#003b12", "#00ff41") if tema == "dark" else ("#dcfce7", "#22c55e")
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 90" width="900" height="90" preserveAspectRatio="none">
-<defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#003b12"/><stop offset=".5" stop-color="#00ff41"/><stop offset="1" stop-color="#003b12"/></linearGradient></defs>
+<defs><linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="{borda}"/><stop offset=".5" stop-color="{meio}"/><stop offset="1" stop-color="{borda}"/></linearGradient></defs>
 <path d="{a}" fill="url(#w)" opacity=".35"><animate attributeName="d" values="{a};{b};{a}" dur="7s" repeatCount="indefinite"/></path>
 <path d="{b}" fill="url(#w)" opacity=".6" transform="translate(0 14)"><animate attributeName="d" values="{b};{a};{b}" dur="9s" repeatCount="indefinite"/></path>
 </svg>'''
-    salvar("rodape.svg", svg)
+    salvar("rodape.svg" if tema == "dark" else "rodape-light.svg", svg)
 
 
 if __name__ == "__main__":
@@ -325,8 +375,9 @@ if __name__ == "__main__":
         fluxo(tema)
         for args in CARDS:
             card(args[0], tema, *args[1:])
+        rodape(tema)
     cabecalho()
     seguranca()
     pecas()
-    rodape()
+    selos()
     print("SVGs gerados em", ASSETS)

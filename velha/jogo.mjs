@@ -105,15 +105,21 @@ function linkIssue(i) {
   return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(`velha|${i + 1}`)}&body=${encodeURIComponent(corpo)}`;
 }
 
+// Cada peça tem versão clara e escura: o GitHub escolhe pelo tema de quem está vendo.
+function peca(nome, alt) {
+  return `<picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/${nome}-light.svg">` +
+         `<img src="assets/velha/${nome}.svg" width="72" alt="${alt}"></picture>`;
+}
+
 function tabuleiroHtml(tab, clicavel) {
   const linhas = [];
   for (let r = 0; r < 3; r++) {
     const celulas = [];
     for (let i = r * 3; i < r * 3 + 3; i++) {
-      if (tab[i] === "X") celulas.push('<td><img src="assets/velha/x.svg" width="72" alt="X"></td>');
-      else if (tab[i] === "O") celulas.push('<td><img src="assets/velha/o.svg" width="72" alt="O"></td>');
-      else if (clicavel) celulas.push(`<td><a href="${WORKER}/jogar?casa=${i + 1}"><img src="assets/velha/vazio.svg" width="72" alt="casa ${i + 1}"></a></td>`);
-      else celulas.push('<td><img src="assets/velha/vazio.svg" width="72" alt="vazia"></td>');
+      if (tab[i] === "X") celulas.push(`<td>${peca("x", "X")}</td>`);
+      else if (tab[i] === "O") celulas.push(`<td>${peca("o", "O")}</td>`);
+      else if (clicavel) celulas.push(`<td><a href="${WORKER}/jogar?casa=${i + 1}">${peca("vazio", `casa ${i + 1}`)}</a></td>`);
+      else celulas.push(`<td>${peca("vazio", "vazia")}</td>`);
     }
     linhas.push(`<tr>${celulas.join("")}</tr>`);
   }
@@ -134,7 +140,8 @@ export function bloco(estado) {
   }
   return `${INICIO}
 <p align="center"><b>Você é ❌. Clique numa casa vazia</b> e pronto: o bot responde ⭕ e o tabuleiro atualiza na hora.<br>
-<sub>O bot joga perfeito (minimax): o melhor que dá pra tirar dele é empate. · <i>You're ❌. Click a square; the bot plays perfectly.</i></sub></p>
+<sub>O bot joga perfeito (minimax): o melhor que dá pra tirar dele é empate. As vitórias humanas do placar são da primeira versão, quando ele ainda se distraía.<br>
+<i>You're ❌. Click a square; the bot plays perfectly, so a draw is the best you can get.</i></sub></p>
 
 ${tabuleiroHtml(estado.tabuleiro, true)}
 

@@ -3,10 +3,10 @@
 <img src="assets/cabecalho.svg" width="100%" alt="Douglas Henrique · dev full stack e segurança de dados. Crio produtos com IA, protejo dados e automatizo processos.">
 
 <p>
-  <a href="https://www.linkedin.com/in/douglas-henrique-04671a215/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-  <a href="https://www.instagram.com/the.dougz/"><img src="https://img.shields.io/badge/@the.dougz-E4405F?style=for-the-badge&logo=instagram&logoColor=white" alt="Instagram"></a>
-  <a href="mailto:douglas123@live.com.pt"><img src="https://img.shields.io/badge/E--mail-00a83e?style=for-the-badge&logo=maildotru&logoColor=white" alt="E-mail"></a>
-  <img src="https://velha-doug.douglas123.workers.dev/visitas.svg" alt="visitas">
+  <a href="https://www.linkedin.com/in/douglas-henrique-04671a215/"><img src="assets/selos/linkedin.svg" height="28" alt="LinkedIn"></a>
+  <a href="https://www.instagram.com/the.dougz/"><img src="assets/selos/instagram.svg" height="28" alt="Instagram @the.dougz"></a>
+  <a href="mailto:douglas123@live.com.pt"><img src="assets/selos/email.svg" height="28" alt="E-mail"></a>
+  <img src="https://velha-doug.douglas123.workers.dev/visitas.svg" height="28" alt="visitas">
 </p>
 
 </div>
@@ -55,7 +55,9 @@ What I've shipped:
 - **[Dividiu](https://dividiu.app)**: split the bill with your group and collect via Pix.
 - **Camunda Modeler plugins** (open source): Excel ⇄ DMN, BPMN linting and process documentation export.
 
-Scroll down and play tic-tac-toe against my bot. Every move is a GitHub issue.
+Scroll down and play tic-tac-toe against my bot. One click per move, and it plays perfectly.
+
+Found a security issue? See [SECURITY.md](SECURITY.md).
 
 </details>
 
@@ -71,9 +73,10 @@ Scroll down and play tic-tac-toe against my bot. Every move is a GitHub issue.
 
 ## 🛡️ Segurança de dados
 
-<img src="assets/seguranca.svg" width="100%" alt="Checklist de segurança: senhas com Argon2/bcrypt, login com 2FA + JWT, monitoramento de vazamentos, cofre de senhas, varredura de arquivos, helmet/rate limit/Zod/DOMPurify, LGPD.">
+<img src="assets/seguranca.svg" width="100%" alt="Sete controles em produção: senhas com Argon2/bcrypt, login com 2FA + JWT, monitoramento de vazamentos, cofre de senhas, varredura de arquivos, helmet/rate limit/Zod/DOMPurify, LGPD.">
 
-<p align="center"><sub>O que está de pé nos meus produtos hoje, puxado direto do código. · <i>What actually runs in my products today.</i></sub></p>
+<p align="center"><sub>O que está de pé nos meus produtos hoje, puxado direto do código. Achou uma falha? <a href="SECURITY.md">Veja como reportar</a>.<br>
+<i>What actually runs in my products today. Found a flaw? <a href="SECURITY.md">Report it privately</a>.</i></sub></p>
 
 ## 🧩 Open source · plugins para o Camunda Modeler
 
@@ -96,9 +99,10 @@ Scroll down and play tic-tac-toe against my bot. Every move is a GitHub issue.
 
 <!-- VELHA:INICIO -->
 <p align="center"><b>Você é ❌. Clique numa casa vazia</b> e pronto: o bot responde ⭕ e o tabuleiro atualiza na hora.<br>
-<sub>O bot joga perfeito (minimax): o melhor que dá pra tirar dele é empate. · <i>You're ❌. Click a square; the bot plays perfectly.</i></sub></p>
+<sub>O bot joga perfeito (minimax): o melhor que dá pra tirar dele é empate. As vitórias humanas do placar são da primeira versão, quando ele ainda se distraía.<br>
+<i>You're ❌. Click a square; the bot plays perfectly, so a draw is the best you can get.</i></sub></p>
 
-<table align="center"><tr><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=1"><img src="assets/velha/vazio.svg" width="72" alt="casa 1"></a></td><td><img src="assets/velha/x.svg" width="72" alt="X"></td><td><img src="assets/velha/o.svg" width="72" alt="O"></td></tr><tr><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=4"><img src="assets/velha/vazio.svg" width="72" alt="casa 4"></a></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=5"><img src="assets/velha/vazio.svg" width="72" alt="casa 5"></a></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=6"><img src="assets/velha/vazio.svg" width="72" alt="casa 6"></a></td></tr><tr><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=7"><img src="assets/velha/vazio.svg" width="72" alt="casa 7"></a></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=8"><img src="assets/velha/vazio.svg" width="72" alt="casa 8"></a></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=9"><img src="assets/velha/vazio.svg" width="72" alt="casa 9"></a></td></tr></table>
+<table align="center"><tr><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=1"><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/vazio-light.svg"><img src="assets/velha/vazio.svg" width="72" alt="casa 1"></picture></a></td><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/x-light.svg"><img src="assets/velha/x.svg" width="72" alt="X"></picture></td><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/o-light.svg"><img src="assets/velha/o.svg" width="72" alt="O"></picture></td></tr><tr><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=4"><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/vazio-light.svg"><img src="assets/velha/vazio.svg" width="72" alt="casa 4"></picture></a></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=5"><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/vazio-light.svg"><img src="assets/velha/vazio.svg" width="72" alt="casa 5"></picture></a></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=6"><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/vazio-light.svg"><img src="assets/velha/vazio.svg" width="72" alt="casa 6"></picture></a></td></tr><tr><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=7"><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/vazio-light.svg"><img src="assets/velha/vazio.svg" width="72" alt="casa 7"></picture></a></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=8"><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/vazio-light.svg"><img src="assets/velha/vazio.svg" width="72" alt="casa 8"></picture></a></td><td><a href="https://velha-doug.douglas123.workers.dev/jogar?casa=9"><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/vazio-light.svg"><img src="assets/velha/vazio.svg" width="72" alt="casa 9"></picture></a></td></tr></table>
 
 <p align="center">
 <img src="https://img.shields.io/badge/humanos-2-00c853?style=for-the-badge" alt="humanos">
@@ -108,7 +112,7 @@ Scroll down and play tic-tac-toe against my bot. Every move is a GitHub issue.
 
 <details><summary>Último jogo: deu velha 🤝</summary>
 
-<table align="center"><tr><td><img src="assets/velha/x.svg" width="72" alt="X"></td><td><img src="assets/velha/x.svg" width="72" alt="X"></td><td><img src="assets/velha/o.svg" width="72" alt="O"></td></tr><tr><td><img src="assets/velha/o.svg" width="72" alt="O"></td><td><img src="assets/velha/x.svg" width="72" alt="X"></td><td><img src="assets/velha/x.svg" width="72" alt="X"></td></tr><tr><td><img src="assets/velha/x.svg" width="72" alt="X"></td><td><img src="assets/velha/o.svg" width="72" alt="O"></td><td><img src="assets/velha/o.svg" width="72" alt="O"></td></tr></table>
+<table align="center"><tr><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/x-light.svg"><img src="assets/velha/x.svg" width="72" alt="X"></picture></td><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/x-light.svg"><img src="assets/velha/x.svg" width="72" alt="X"></picture></td><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/o-light.svg"><img src="assets/velha/o.svg" width="72" alt="O"></picture></td></tr><tr><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/o-light.svg"><img src="assets/velha/o.svg" width="72" alt="O"></picture></td><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/x-light.svg"><img src="assets/velha/x.svg" width="72" alt="X"></picture></td><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/x-light.svg"><img src="assets/velha/x.svg" width="72" alt="X"></picture></td></tr><tr><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/x-light.svg"><img src="assets/velha/x.svg" width="72" alt="X"></picture></td><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/o-light.svg"><img src="assets/velha/o.svg" width="72" alt="O"></picture></td><td><picture><source media="(prefers-color-scheme: light)" srcset="assets/velha/o-light.svg"><img src="assets/velha/o.svg" width="72" alt="O"></picture></td></tr></table>
 
 </details>
 
@@ -131,9 +135,9 @@ Pelo clique a jogada é anônima. Para aparecer no ranking, jogue por uma issue 
 ## 🛠 Stack
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,react,vite,tailwind,html,css&perline=7" alt="front-end"><br>
-  <img src="https://skillicons.dev/icons?i=nodejs,express,prisma,python,java,mysql&perline=7" alt="back-end"><br>
-  <img src="https://skillicons.dev/icons?i=git,github,githubactions,vscode,idea,postman&perline=7" alt="ferramentas">
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,react,vite,tailwind,html,css&perline=7&theme=light"><img src="https://skillicons.dev/icons?i=ts,js,react,vite,tailwind,html,css&perline=7" alt="front-end: TypeScript, JavaScript, React, Vite, Tailwind, HTML, CSS"></picture><br>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nodejs,express,prisma,python,java,mysql&perline=7&theme=light"><img src="https://skillicons.dev/icons?i=nodejs,express,prisma,python,java,mysql&perline=7" alt="back-end: Node.js, Express, Prisma, Python, Java, MySQL"></picture><br>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=git,github,githubactions,vscode,idea,postman&perline=7&theme=light"><img src="https://skillicons.dev/icons?i=git,github,githubactions,vscode,idea,postman&perline=7" alt="ferramentas: Git, GitHub, GitHub Actions, VS Code, IntelliJ IDEA, Postman"></picture>
 </p>
 
 ## 📈 Atividade
@@ -146,9 +150,12 @@ Pelo clique a jogada é anônima. Para aparecer no ranking, jogue por uma issue 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TheDougg/TheDougg/output/snake-dark.svg?v=20261207-1">
-  <img src="https://raw.githubusercontent.com/TheDougg/TheDougg/output/snake-light.svg?v=20261207-1" width="100%" alt="Calendário real de contribuições dos últimos 12 meses, com os dias sempre visíveis e a cobrinha percorrendo o gráfico">
+  <img src="https://raw.githubusercontent.com/TheDougg/TheDougg/output/snake-light.svg?v=20261207-1" width="100%" alt="Calendário real de contribuições dos últimos 12 meses, com a cobrinha percorrendo o gráfico e comendo os dias">
 </picture>
 
-<p align="center"><sub>Cada quadrado representa um dia dos últimos 12 meses; as cores seguem a intensidade das contribuições no GitHub. A cobrinha passa sem apagar os dias. 🐍</sub></p>
+<p align="center"><sub>Cada quadrado representa um dia dos últimos 12 meses; as cores seguem a intensidade das contribuições no GitHub. A cobrinha come os dias e o calendário volta inteiro a cada volta. 🐍</sub></p>
 
-<img src="assets/rodape.svg" width="100%" alt="">
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/rodape-light.svg">
+  <img src="assets/rodape.svg" width="100%" alt="">
+</picture>
