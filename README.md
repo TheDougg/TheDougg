@@ -135,9 +135,9 @@ Pelo clique a jogada é anônima. Para aparecer no ranking, jogue por uma issue 
 ## 🛠 Stack
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,react,vite,tailwind,html,css&perline=7&theme=light"><img src="https://skillicons.dev/icons?i=ts,js,react,vite,tailwind,html,css&perline=7" alt="front-end: TypeScript, JavaScript, React, Vite, Tailwind, HTML, CSS"></picture><br>
-  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nodejs,express,prisma,python,java,mysql&perline=7&theme=light"><img src="https://skillicons.dev/icons?i=nodejs,express,prisma,python,java,mysql&perline=7" alt="back-end: Node.js, Express, Prisma, Python, Java, MySQL"></picture><br>
-  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=git,github,githubactions,vscode,idea,postman&perline=7&theme=light"><img src="https://skillicons.dev/icons?i=git,github,githubactions,vscode,idea,postman&perline=7" alt="ferramentas: Git, GitHub, GitHub Actions, VS Code, IntelliJ IDEA, Postman"></picture>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts%2Cjs%2Creact%2Cvite%2Ctailwind%2Chtml%2Ccss&perline=7&theme=light"><img src="https://skillicons.dev/icons?i=ts,js,react,vite,tailwind,html,css&perline=7" alt="front-end: TypeScript, JavaScript, React, Vite, Tailwind, HTML, CSS"></picture><br>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nodejs%2Cexpress%2Cprisma%2Cpython%2Cjava%2Cmysql&perline=7&theme=light"><img src="https://skillicons.dev/icons?i=nodejs,express,prisma,python,java,mysql&perline=7" alt="back-end: Node.js, Express, Prisma, Python, Java, MySQL"></picture><br>
+  <picture><source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=git%2Cgithub%2Cgithubactions%2Cvscode%2Cidea%2Cpostman&perline=7&theme=light"><img src="https://skillicons.dev/icons?i=git,github,githubactions,vscode,idea,postman&perline=7" alt="ferramentas: Git, GitHub, GitHub Actions, VS Code, IntelliJ IDEA, Postman"></picture>
 </p>
 
 ## 📈 Atividade
